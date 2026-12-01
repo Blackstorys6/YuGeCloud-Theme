@@ -141,23 +141,23 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   }
 
   return (
-    <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader>
+    <Sidebar collapsible="offcanvas" className="border-r border-sidebar-border/80 bg-sidebar" {...props}>
+      <SidebarHeader className="px-3 pb-3 pt-4">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
+              className="h-11 rounded-xl px-3 data-[slot=sidebar-menu-button]:p-1.5! hover:bg-sidebar-accent/70"
             >
               <Link to="/dashboard" onClick={() => startNavigationProgress()}>
-                <IconInnerShadowTop className="size-5!" />
+                <span className="flex size-8 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"><IconInnerShadowTop className="size-5!" /></span>
                 <span className="text-base font-semibold">{appConfig.appName} 控制台</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="gap-2 px-3 py-2">
         <NavMain
           items={[
             { title: "用户中心", url: "/dashboard", icon: IconDashboard },
@@ -174,7 +174,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         />
         <SupportDialog open={supportOpen} onOpenChange={setSupportOpen} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="border-t border-sidebar-border/70 p-3">
         <NavUser user={sidebarUser} onLogout={logout} />
       </SidebarFooter>
     </Sidebar>

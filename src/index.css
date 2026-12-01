@@ -147,3 +147,32 @@ code {
   --sidebar-border: #353447;
   --sidebar-ring: #9585df;
 }
+
+/* YuGeCloud · Global UI refinement */
+::selection {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-width: 320px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  [role='button'] {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+  }
+}
