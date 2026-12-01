@@ -3,10 +3,8 @@ export const appConfig = {
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL || '/',
   enableMock: String(import.meta.env.VITE_ENABLE_MOCK ?? 'true') !== 'false',
   support: {
-    telegramContactLabel: import.meta.env.VITE_SUPPORT_TELEGRAM_CONTACT_LABEL || '@your_support',
-    telegramContactUrl: import.meta.env.VITE_SUPPORT_TELEGRAM_CONTACT_URL || 'https://t.me/your_support',
-    telegramGroupLabel: import.meta.env.VITE_SUPPORT_TELEGRAM_GROUP_LABEL || '@your_group',
-    telegramGroupUrl: import.meta.env.VITE_SUPPORT_TELEGRAM_GROUP_URL || 'https://t.me/your_group',
+    qqNumber: import.meta.env.VITE_SUPPORT_QQ_NUMBER || '3896699819',
+    qqUrl: `https://wpa.qq.com/msgrd?v=3&uin=${import.meta.env.VITE_SUPPORT_QQ_NUMBER || '3896699819'}&site=qq&menu=yes`,
   },
   nodeStatus: {
     apiPath: import.meta.env.VITE_NODE_STATUS_API_PATH || '/api/v1/user/server/fetch',

@@ -2,7 +2,7 @@ import * as React from "react"
 import { Link, useNavigate } from 'react-router-dom'
 import {
   IconBook,
-  IconBrandTelegram,
+  IconMessageCircle,
   IconCreditCard,
   IconDashboard,
   IconInnerShadowTop,
@@ -68,37 +68,26 @@ function SupportDialog({
           <DialogHeader>
             <DialogTitle>获取支持</DialogTitle>
             <DialogDescription>
-              你可以通过 Telegram 联系客服或加入官方群组，也可以直接提交工单，我们会尽快处理。
+              你可以通过 QQ 联系屿哥云客服，也可以提交工单或查看帮助文档。
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid gap-4 pt-2 md:grid-cols-3 md:items-stretch">
             <div className="rounded-2xl border border-border bg-muted/30 p-4 md:h-full">
               <div className="mb-3 flex items-center justify-center gap-2 text-center text-sm font-medium">
-                <IconBrandTelegram className="size-4 text-primary" />
+                <IconMessageCircle className="size-4 text-primary" />
                 联系我们
               </div>
               <div className="space-y-3 text-sm text-muted-foreground">
                 <div className="rounded-xl border border-border bg-background p-3">
-                  <div className="mb-1 text-foreground">客服 Telegram</div>
+                  <div className="mb-1 text-foreground">屿哥云 QQ 客服</div>
                   <a
-                    href={appConfig.support.telegramContactUrl}
+                    href={appConfig.support.qqUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="text-primary underline-offset-4 hover:underline"
                   >
-                    {appConfig.support.telegramContactLabel}
-                  </a>
-                </div>
-                <div className="rounded-xl border border-border bg-background p-3">
-                  <div className="mb-1 text-foreground">Telegram 群组</div>
-                  <a
-                    href={appConfig.support.telegramGroupUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-primary underline-offset-4 hover:underline"
-                  >
-                    {appConfig.support.telegramGroupLabel}
+                    QQ：{appConfig.support.qqNumber}
                   </a>
                 </div>
               </div>
