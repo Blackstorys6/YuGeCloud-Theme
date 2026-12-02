@@ -16,6 +16,7 @@ export type UserInfo = {
   plan?: string | null;
   expired_at?: number | null;
   transfer_enable?: number;
+  u?: number;
   d?: number;
   remind_expire?: number | boolean;
   remind_traffic?: number | boolean;
@@ -25,7 +26,9 @@ export type SubscribeInfo = {
   subscribe_url: string;
   token?: string;
   transfer_enable?: number;
+  u?: number;
   d?: number;
+  reset_day?: number | null;
   expired_at?: number | null;
   plan?: string | null;
 };

@@ -64,7 +64,7 @@ function SettingCardHeader({
           variant='outline'
           className={danger
             ? 'rounded-full border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
-            : 'rounded-full border-slate-200/80 bg-white/80 dark:border-border/70 dark:bg-background/35'}
+            : 'rounded-full border-border/70 bg-card dark:border-border/70 dark:bg-background/35'}
         >
           {badge}
         </Badge>
@@ -173,7 +173,7 @@ export function SettingsPage() {
 
       <div className='px-4 lg:px-6'>
         <div className='grid gap-6 xl:grid-cols-2'>
-          <Card className='flex h-full flex-col border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+          <Card className='flex h-full flex-col border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
             <SettingCardHeader
               icon={<KeyRound className='size-5' />}
               badge='安全能力'
@@ -182,33 +182,33 @@ export function SettingsPage() {
             />
             <CardContent className='flex flex-1 flex-col space-y-4 pt-0'>
               <div className='space-y-2'>
-                <div className='text-sm font-medium text-slate-900 dark:text-foreground'>旧密码</div>
+                <div className='text-sm font-medium text-foreground'>旧密码</div>
                 <Input
                   type='password'
                   value={passwordForm.old_password}
                   onChange={(event) => handlePasswordChange('old_password', event.target.value)}
                   placeholder='请输入旧密码'
-                  className='rounded-2xl border-slate-200/80 bg-white/90 shadow-sm dark:border-border/70 dark:bg-input/30'
+                  className='rounded-2xl border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-input/30'
                 />
               </div>
               <div className='space-y-2'>
-                <div className='text-sm font-medium text-slate-900 dark:text-foreground'>新密码</div>
+                <div className='text-sm font-medium text-foreground'>新密码</div>
                 <Input
                   type='password'
                   value={passwordForm.new_password}
                   onChange={(event) => handlePasswordChange('new_password', event.target.value)}
                   placeholder='请输入新密码'
-                  className='rounded-2xl border-slate-200/80 bg-white/90 shadow-sm dark:border-border/70 dark:bg-input/30'
+                  className='rounded-2xl border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-input/30'
                 />
               </div>
               <div className='space-y-2'>
-                <div className='text-sm font-medium text-slate-900 dark:text-foreground'>重复新密码</div>
+                <div className='text-sm font-medium text-foreground'>重复新密码</div>
                 <Input
                   type='password'
                   value={passwordForm.new_password_2}
                   onChange={(event) => handlePasswordChange('new_password_2', event.target.value)}
                   placeholder='请重复新密码'
-                  className='rounded-2xl border-slate-200/80 bg-white/90 shadow-sm dark:border-border/70 dark:bg-input/30'
+                  className='rounded-2xl border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-input/30'
                 />
               </div>
               <div className='mt-auto flex flex-col gap-3 pt-2 sm:flex-row'>
@@ -219,7 +219,7 @@ export function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className='flex h-full flex-col border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+          <Card className='flex h-full flex-col border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
             <SettingCardHeader
               icon={<BellRing className='size-5' />}
               badge='通知开关'
@@ -227,30 +227,30 @@ export function SettingsPage() {
               description='支持到期邮件提醒与流量邮件提醒，默认均为开启。'
             />
             <CardContent className='flex flex-1 flex-col space-y-4 pt-0'>
-              <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
+              <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                   <div>
-                    <div className='font-medium text-slate-900 dark:text-foreground'>到期邮件提醒</div>
-                    <div className='mt-1 text-sm text-slate-500 dark:text-muted-foreground'>套餐即将到期时通过邮件提醒你续费。</div>
+                    <div className='font-medium text-foreground'>到期邮件提醒</div>
+                    <div className='mt-1 text-sm text-muted-foreground'>套餐即将到期时通过邮件提醒你续费。</div>
                   </div>
                   <Button
                     variant={remindExpire ? 'default' : 'outline'}
-                    className={remindExpire ? 'w-full rounded-full sm:min-w-20 sm:w-auto' : 'w-full rounded-full bg-white/90 sm:min-w-20 sm:w-auto dark:bg-transparent'}
+                    className={remindExpire ? 'w-full rounded-full sm:min-w-20 sm:w-auto' : 'w-full rounded-full bg-card sm:min-w-20 sm:w-auto dark:bg-transparent'}
                     onClick={() => setRemindExpire((value) => !value)}
                   >
                     {remindExpire ? '已开启' : '已关闭'}
                   </Button>
                 </div>
               </div>
-              <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
+              <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                   <div>
-                    <div className='font-medium text-slate-900 dark:text-foreground'>流量邮件提醒</div>
-                    <div className='mt-1 text-sm text-slate-500 dark:text-muted-foreground'>流量使用达到提醒条件时发送邮件通知。</div>
+                    <div className='font-medium text-foreground'>流量邮件提醒</div>
+                    <div className='mt-1 text-sm text-muted-foreground'>流量使用达到提醒条件时发送邮件通知。</div>
                   </div>
                   <Button
                     variant={remindTraffic ? 'default' : 'outline'}
-                    className={remindTraffic ? 'w-full rounded-full sm:min-w-20 sm:w-auto' : 'w-full rounded-full bg-white/90 sm:min-w-20 sm:w-auto dark:bg-transparent'}
+                    className={remindTraffic ? 'w-full rounded-full sm:min-w-20 sm:w-auto' : 'w-full rounded-full bg-card sm:min-w-20 sm:w-auto dark:bg-transparent'}
                     onClick={() => setRemindTraffic((value) => !value)}
                   >
                     {remindTraffic ? '已开启' : '已关闭'}
@@ -265,7 +265,7 @@ export function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className='flex h-full flex-col border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+          <Card className='flex h-full flex-col border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
             <SettingCardHeader
               icon={<ShieldCheck className='size-5' />}
               badge='账户概览'
@@ -273,24 +273,24 @@ export function SettingsPage() {
               description='展示当前邮箱与提醒开关状态，便于确认配置是否生效。'
             />
             <CardContent className='flex flex-1 flex-col space-y-4 pt-0'>
-              <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-                <div className='text-sm text-slate-500 dark:text-muted-foreground'>账户邮箱</div>
-                <div className='mt-2 break-all text-lg font-semibold text-slate-900 dark:text-foreground'>{userQuery.data?.email ?? '--'}</div>
+              <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+                <div className='text-sm text-muted-foreground'>账户邮箱</div>
+                <div className='mt-2 break-all text-lg font-semibold text-foreground'>{userQuery.data?.email ?? '--'}</div>
               </div>
               <div className='grid gap-3 sm:grid-cols-2'>
-                <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-                  <div className='text-sm text-slate-500 dark:text-muted-foreground'>到期提醒</div>
-                  <div className='mt-2 text-lg font-semibold text-slate-900 dark:text-foreground'>{remindExpire ? '开启' : '关闭'}</div>
+                <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+                  <div className='text-sm text-muted-foreground'>到期提醒</div>
+                  <div className='mt-2 text-lg font-semibold text-foreground'>{remindExpire ? '开启' : '关闭'}</div>
                 </div>
-                <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-                  <div className='text-sm text-slate-500 dark:text-muted-foreground'>流量提醒</div>
-                  <div className='mt-2 text-lg font-semibold text-slate-900 dark:text-foreground'>{remindTraffic ? '开启' : '关闭'}</div>
+                <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+                  <div className='text-sm text-muted-foreground'>流量提醒</div>
+                  <div className='mt-2 text-lg font-semibold text-foreground'>{remindTraffic ? '开启' : '关闭'}</div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className='flex h-full flex-col border-rose-200/80 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-rose-500/30 dark:bg-card dark:shadow-none'>
+          <Card className='flex h-full flex-col border-rose-200/80 bg-card shadow-sm dark:border-rose-500/30 dark:bg-card dark:shadow-none'>
             <SettingCardHeader
               icon={<RefreshCcw className='size-5' />}
               badge='高风险操作'
@@ -299,7 +299,7 @@ export function SettingsPage() {
               danger
             />
             <CardContent className='flex flex-1 flex-col space-y-4 pt-0'>
-              <div className='rounded-3xl border border-dashed border-rose-200 bg-rose-50/60 p-5 text-sm leading-6 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200'>
+              <div className='rounded-2xl border border-dashed border-rose-200 bg-rose-50/60 p-5 text-sm leading-6 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200'>
                 请仅在确认订阅信息泄露时使用。重置后旧订阅将失效，客户端需要重新导入新的订阅信息。
               </div>
               <div className='mt-auto flex flex-col gap-3 pt-2 sm:flex-row'>
@@ -313,7 +313,7 @@ export function SettingsPage() {
       </div>
 
       <Dialog open={resetDialogOpen} onOpenChange={setResetDialogOpen}>
-        <DialogContent className='border-slate-200/90 bg-white/96 shadow-2xl shadow-slate-200/70 dark:border-border dark:bg-card dark:shadow-black/30'>
+        <DialogContent className='border-border/70 bg-card shadow-md dark:border-border dark:bg-card dark:shadow-black/30'>
           <DialogHeader>
             <DialogTitle>确认重置订阅信息？</DialogTitle>
             <DialogDescription>重置后你的 UUID 与订阅地址会变更，旧订阅将失效，需要在所有客户端重新导入。</DialogDescription>
@@ -326,7 +326,7 @@ export function SettingsPage() {
               <Button className='w-full rounded-full sm:w-auto' variant='destructive' onClick={() => resetSubscribeMutation.mutate()} disabled={resetSubscribeMutation.isPending}>
                 {resetSubscribeMutation.isPending ? '重置中...' : '确认重置'}
               </Button>
-              <Button variant='outline' className='w-full rounded-full bg-white/90 sm:w-auto dark:bg-transparent' onClick={() => setResetDialogOpen(false)}>
+              <Button variant='outline' className='w-full rounded-full bg-card sm:w-auto dark:bg-transparent' onClick={() => setResetDialogOpen(false)}>
                 取消
               </Button>
             </div>

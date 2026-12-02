@@ -116,9 +116,9 @@ export function ForgotPasswordPage() {
     <form className='flex flex-col gap-7' onSubmit={onSubmit}>
       <FieldGroup className='gap-6'>
         <div className='flex flex-col items-center gap-3 text-center'>
-          <div className='inline-flex items-center rounded-full border border-primary/12 bg-primary/8 px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-primary uppercase'>重置密码</div>
+          <div className='inline-flex items-center rounded-lg border border-primary/15 bg-primary/5 px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-primary uppercase'>重置密码</div>
           <div className='space-y-2'>
-            <h1 className='text-3xl font-semibold tracking-tight'>找回 {appConfig.appName} 密码</h1>
+            <h1 className='text-2xl font-semibold tracking-tight'>找回 {appConfig.appName} 密码</h1>
             <p className='mx-auto max-w-sm text-sm leading-6 text-balance text-muted-foreground'>验证邮箱后重置密码，再返回登录继续访问账户与服务信息。</p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export function ForgotPasswordPage() {
             <Button
               type='button'
               variant='link'
-              className='ml-auto h-8 rounded-full px-3 text-sm text-primary/90 transition-all hover:bg-primary/8 hover:text-primary disabled:bg-muted/50 disabled:text-muted-foreground disabled:no-underline'
+              className='ml-auto h-8 rounded-lg px-3 text-sm text-primary/90 transition-all hover:bg-muted hover:text-primary disabled:bg-muted/50 disabled:text-muted-foreground disabled:no-underline'
               disabled={sendingCode || countdown > 0}
               onClick={handleSendCode}
             >
@@ -160,12 +160,12 @@ export function ForgotPasswordPage() {
         </Field>
 
         {error ? (
-          <FieldError className='rounded-2xl border border-destructive/15 bg-destructive/6 px-4 py-3 text-sm text-destructive shadow-sm dark:border-destructive/20 dark:bg-destructive/10'>
+          <FieldError className='rounded-xl border border-destructive/20 bg-destructive/6 px-4 py-3 text-sm text-destructive shadow-sm dark:border-destructive/20 dark:bg-destructive/10'>
             {error}
           </FieldError>
         ) : null}
         {success ? (
-          <FieldDescription className='rounded-2xl border border-primary/15 bg-primary/8 px-4 py-3 text-primary shadow-sm dark:border-primary/20 dark:bg-primary/10'>
+          <FieldDescription className='rounded-xl border border-primary/20 bg-primary/8 px-4 py-3 text-primary shadow-sm dark:border-primary/20 dark:bg-primary/10'>
             <div className='font-medium'>{success}</div>
             {redirectCountdown > 0 ? <div className='mt-1 text-xs opacity-80'>{redirectCountdown}s 后自动返回登录页</div> : null}
           </FieldDescription>
@@ -174,7 +174,7 @@ export function ForgotPasswordPage() {
         <Field>
           <Button
             type='submit'
-            className='w-full rounded-xl shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/20 disabled:translate-y-0 disabled:shadow-none'
+            className='w-full rounded-lg shadow-sm transition-colors'
             disabled={pending}
           >
             {pending ? <LoaderCircle className='size-4 animate-spin' /> : <ArrowRight className='size-4 transition-transform group-hover/button:translate-x-0.5' />}

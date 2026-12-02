@@ -1,65 +1,48 @@
-import { Suspense, useEffect, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
-import { AuthGlobe } from '@/components/auth-globe'
+import { Suspense } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { BrandLogo } from '@/components/brand-logo'
 import { RouteChunkErrorBoundary } from '@/components/route-chunk-error-boundary'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { Card, CardContent } from '@/components/ui/card'
 
 function AuthLayoutOutletFallback() {
   return <div className='flex min-h-[320px] items-center justify-center text-sm text-muted-foreground'>页面加载中…</div>
 }
 
-function useShowDesktopGlobe() {
-  const [show, setShow] = useState(false)
-
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 1280px) and (pointer: fine)')
-    const update = () => setShow(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
-
-  return show
-}
-
 export function AuthLayout() {
-  const showDesktopGlobe = useShowDesktopGlobe()
   const location = useLocation()
   const resetKey = `${location.pathname}${location.search}`
 
   return (
-    <div className={`grid min-h-screen ${showDesktopGlobe ? 'xl:grid-cols-2' : ''}`}>
-      <div className='relative flex flex-col gap-5 px-5 py-6 md:gap-6 md:p-10'>
-        <div className='flex items-start justify-between gap-3 pr-0 md:block md:pr-16'>
-          <div className='min-w-0 flex-1 md:flex-none'>
-            <div className='flex min-w-0 justify-start md:justify-start'>
-              <BrandLogo />
-            </div>
-          </div>
-          <div className='shrink-0 md:absolute md:right-10 md:top-10 md:z-10'>
+    <div className='min-h-screen bg-[radial-gradient(ellipse_at_15%_10%,rgba(196,181,253,0.25),transparent_40%),radial-gradient(ellipse_at_85%_85%,rgba(125,211,252,0.18),transparent_38%),linear-gradient(180deg,#faf9ff_0%,#f8fafc_100%)] dark:bg-[radial-gradient(ellipse_at_15%_10%,rgba(109,85,190,0.16),transparent_40%),linear-gradient(180deg,#090d18_0%,#111827_100%)]'>
+      <div className='mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-6 sm:px-8'>
+        <header className='flex items-center justify-between'>
+          <BrandLogo />
+          <div className='flex items-center gap-3'>
+            <Link
+              to='/'
+              className='rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+            >
+              返回首页
+            </Link>
             <ThemeToggle />
           </div>
-        </div>
-
-        <div className='flex flex-1 items-center justify-center'>
-          <div className='w-full max-w-md'>
-            <RouteChunkErrorBoundary resetKey={resetKey}>
-              <Suspense fallback={<AuthLayoutOutletFallback />}>
-                <Outlet />
-              </Suspense>
-            </RouteChunkErrorBoundary>
-          </div>
-        </div>
+        </header>
+        <main className='flex flex-1 items-center justify-center py-10'>
+          <Card className='w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 py-0 shadow-[0_25px_80px_-30px_rgba(79,70,229,0.22)] dark:border-slate-800 dark:bg-slate-950/95'>
+            <CardContent className='p-7 sm:p-9'>
+              <RouteChunkErrorBoundary resetKey={resetKey}>
+                <Suspense fallback={<AuthLayoutOutletFallback />}>
+                  <Outlet />
+                </Suspense>
+              </RouteChunkErrorBoundary>
+            </CardContent>
+          </Card>
+        </main>
+        <footer className='pb-2 text-center text-xs text-slate-400'>
+          © {new Date().getFullYear()} 屿哥云
+        </footer>
       </div>
-
-      {showDesktopGlobe ? (
-        <div className='relative hidden overflow-hidden bg-[radial-gradient(circle_at_top,rgba(135,160,210,0.18),transparent_32%),linear-gradient(180deg,#f7f9fc_0%,#edf2f8_100%)] xl:block dark:bg-[radial-gradient(circle_at_top,rgba(105,135,205,0.16),transparent_32%),linear-gradient(180deg,#0b1220_0%,#111a2a_100%)]'>
-          <div className='absolute inset-0'>
-            <AuthGlobe />
-          </div>
-        </div>
-      ) : null}
     </div>
   )
 }

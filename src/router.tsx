@@ -8,6 +8,7 @@ const ClientsPage = lazy(() => import('@/pages/clients-page').then((module) => (
 const DashboardPage = lazy(() => import('@/pages/dashboard-page').then((module) => ({ default: module.DashboardPage })));
 const InvitePage = lazy(() => import('@/pages/invite-page').then((module) => ({ default: module.InvitePage })));
 const KnowledgePage = lazy(() => import('@/pages/knowledge-page').then((module) => ({ default: module.KnowledgePage })));
+const LandingPage = lazy(() => import('@/pages/landing-page').then((module) => ({ default: module.LandingPage })));
 const LoginPage = lazy(() => import('@/pages/login-page').then((module) => ({ default: module.LoginPage })));
 const NodeStatusPage = lazy(() => import('@/pages/node-status-page').then((module) => ({ default: module.NodeStatusPage })));
 const OrdersPage = lazy(() => import('@/pages/orders-page').then((module) => ({ default: module.OrdersPage })));
@@ -33,6 +34,7 @@ export function AppRouter() {
 
   return (
     <Routes>
+      <Route path='/' element={<LandingPage />} />
       <Route element={<AuthLayout />}>
         <Route path='/login' element={<LoginPage />} />
         <Route path='/forgot-password' element={<ForgotPasswordPage />} />

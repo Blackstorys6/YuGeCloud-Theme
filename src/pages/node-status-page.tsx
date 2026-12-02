@@ -71,7 +71,7 @@ function getRegionBadge(node: NodeStatus): RegionBadge | null {
 function RegionFlag({ code, label, className = 'h-7 w-9' }: { code: FlagCode; label: string; className?: string }) {
   return (
     <span
-      className={`inline-flex shrink-0 overflow-hidden rounded-[8px] border border-black/8 bg-white/90 shadow-[0_8px_24px_rgba(15,23,42,0.08)] ring-1 ring-black/5 dark:border-white/10 dark:bg-white/8 dark:shadow-none dark:ring-white/10 ${className}`}
+      className={`inline-flex shrink-0 overflow-hidden rounded-[8px] border border-black/8 bg-card shadow-[0_8px_24px_rgba(15,23,42,0.08)] ring-1 ring-black/5 dark:border-white/10 dark:bg-white/8 dark:shadow-none dark:ring-white/10 ${className}`}
       aria-label={label}
       title={label}
     >
@@ -225,27 +225,27 @@ export function NodeStatusPage() {
       <PageHeader
         badge='节点状态'
         title='当前订阅节点真实状态'
-        actions={<Badge variant='outline' className='rounded-full border-slate-200/80 bg-white/80 dark:border-border/70 dark:bg-background/35'>每 {Math.round(appConfig.nodeStatus.refreshIntervalMs / 1000)} 秒自动刷新</Badge>}
+        actions={<Badge variant='outline' className='rounded-full border-border/70 bg-card dark:border-border/70 dark:bg-background/35'>每 {Math.round(appConfig.nodeStatus.refreshIntervalMs / 1000)} 秒自动刷新</Badge>}
       />
 
       <div className='px-4 lg:px-6'>
-        <Card className='border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+        <Card className='border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
           <CardContent className='grid gap-4 p-6 md:grid-cols-2 xl:grid-cols-4'>
-            <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-              <div className='flex items-center gap-2 text-sm text-slate-500 dark:text-muted-foreground'><ServerCog className='size-4' />节点总数</div>
-              <div className='mt-3 text-2xl font-semibold text-slate-900 dark:text-foreground'>{nodes.length}</div>
+            <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+              <div className='flex items-center gap-2 text-sm text-muted-foreground'><ServerCog className='size-4' />节点总数</div>
+              <div className='mt-3 text-2xl font-semibold text-foreground'>{nodes.length}</div>
             </div>
-            <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-              <div className='flex items-center gap-2 text-sm text-slate-500 dark:text-muted-foreground'><Activity className='size-4' />在线节点</div>
+            <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+              <div className='flex items-center gap-2 text-sm text-muted-foreground'><Activity className='size-4' />在线节点</div>
               <div className='mt-3 text-2xl font-semibold text-emerald-600 dark:text-emerald-400'>{onlineCount}</div>
             </div>
-            <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-              <div className='flex items-center gap-2 text-sm text-slate-500 dark:text-muted-foreground'><CircleOff className='size-4' />异常节点</div>
+            <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+              <div className='flex items-center gap-2 text-sm text-muted-foreground'><CircleOff className='size-4' />异常节点</div>
               <div className='mt-3 text-2xl font-semibold text-rose-600 dark:text-rose-400'>{offlineCount}</div>
             </div>
-            <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
-              <div className='flex items-center gap-2 text-sm text-slate-500 dark:text-muted-foreground'><Tags className='size-4' />有标签节点</div>
-              <div className='mt-3 text-2xl font-semibold text-slate-900 dark:text-foreground'>{taggedCount}</div>
+            <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
+              <div className='flex items-center gap-2 text-sm text-muted-foreground'><Tags className='size-4' />有标签节点</div>
+              <div className='mt-3 text-2xl font-semibold text-foreground'>{taggedCount}</div>
             </div>
           </CardContent>
         </Card>
@@ -253,7 +253,7 @@ export function NodeStatusPage() {
 
       <div className='px-4 lg:px-6'>
         <div>
-          <Card className='border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+          <Card className='border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
             <CardHeader className='space-y-4'>
               <div className='flex flex-wrap items-start justify-between gap-3'>
                 <div>
@@ -261,7 +261,7 @@ export function NodeStatusPage() {
                   <CardDescription>支持按真实字段进行搜索、筛选、排序，并可切换列表式与卡片式查看。</CardDescription>
                 </div>
                 <div className='grid w-full gap-2 sm:w-auto sm:grid-cols-[auto_auto] sm:items-center sm:justify-end'>
-                  <div className='inline-grid min-w-0 grid-cols-2 items-center gap-1 rounded-2xl border border-slate-200 bg-white/90 p-1 sm:min-w-[190px] dark:border-border/70 dark:bg-transparent'>
+                  <div className='inline-grid min-w-0 grid-cols-2 items-center gap-1 rounded-2xl border border-slate-200 bg-card p-1 sm:min-w-[190px] dark:border-border/70 dark:bg-transparent'>
                     <Button
                       variant={viewMode === 'card' ? 'default' : 'ghost'}
                       size='sm'
@@ -281,7 +281,7 @@ export function NodeStatusPage() {
                   </div>
                   <Button
                     variant='outline'
-                    className='h-11 w-full justify-center whitespace-nowrap rounded-full bg-white/90 px-4 sm:w-auto sm:shrink-0 dark:bg-transparent'
+                    className='h-11 w-full justify-center whitespace-nowrap rounded-full bg-card px-4 sm:w-auto sm:shrink-0 dark:bg-transparent'
                     onClick={() => nodeStatusQuery.refetch()}
                   >
                     <RefreshCw className='size-4 shrink-0' />立即刷新
@@ -294,10 +294,10 @@ export function NodeStatusPage() {
                   value={keyword}
                   onChange={(event) => setKeyword(event.target.value)}
                   placeholder='搜索节点名称、协议类型或标签'
-                  className='h-11 rounded-2xl border-slate-200/80 bg-white/90 shadow-sm dark:border-border/70 dark:bg-background/35'
+                  className='h-11 rounded-2xl border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-background/35'
                 />
                 <Select value={sortBy} onValueChange={(value) => setSortBy(value as NodeSort)}>
-                  <SelectTrigger className='h-11 w-full rounded-2xl border-slate-200/80 bg-white/90 shadow-sm dark:border-border/70 dark:bg-background/35'>
+                  <SelectTrigger className='h-11 w-full rounded-2xl border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-background/35'>
                     <SelectValue placeholder='选择排序方式' />
                   </SelectTrigger>
                   <SelectContent>
@@ -313,7 +313,7 @@ export function NodeStatusPage() {
                   <Button
                     key={item.key}
                     variant={filter === item.key ? 'default' : 'outline'}
-                    className={filter === item.key ? 'rounded-2xl shadow-sm' : 'rounded-2xl border-slate-200/80 bg-white/90 shadow-sm dark:border-border/70 dark:bg-background/35'}
+                    className={filter === item.key ? 'rounded-2xl shadow-sm' : 'rounded-2xl border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-background/35'}
                     onClick={() => setFilter(item.key)}
                   >
                     {item.label}
@@ -324,17 +324,17 @@ export function NodeStatusPage() {
 
             <CardContent className='space-y-3'>
               {nodeStatusQuery.isError ? (
-                <div className='rounded-3xl border border-rose-200 bg-rose-50/80 p-6 dark:border-rose-500/30 dark:bg-rose-500/10'>
+                <div className='rounded-2xl border border-rose-200 bg-rose-50/80 p-6 dark:border-rose-500/30 dark:bg-rose-500/10'>
                   <div className='text-base font-medium text-rose-700 dark:text-rose-300'>节点状态加载失败</div>
                   <div className='mt-2 text-sm text-rose-600/90 dark:text-rose-200/80'>请检查节点状态接口是否可用，或稍后重新加载。</div>
                   <div className='mt-4'>
-                    <Button variant='outline' className='rounded-full bg-white/90 dark:bg-transparent' onClick={() => nodeStatusQuery.refetch()}>
+                    <Button variant='outline' className='rounded-full bg-card dark:bg-transparent' onClick={() => nodeStatusQuery.refetch()}>
                       重新加载
                     </Button>
                   </div>
                 </div>
               ) : nodeStatusQuery.isLoading ? (
-                <div className='rounded-3xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-sm text-muted-foreground dark:border-border/70 dark:bg-background/35'>
+                <div className='rounded-2xl border border-dashed border-slate-200 bg-muted/20 p-6 text-sm text-muted-foreground dark:border-border/70 dark:bg-background/35'>
                   正在获取节点状态…
                 </div>
               ) : filteredNodes.length ? (
@@ -369,7 +369,7 @@ export function NodeStatusPage() {
                           <div className='flex items-start gap-3 pr-16'>
                             {regionBadge ? <RegionFlag code={regionBadge.code} label={regionBadge.label} className='h-[34px] w-[44px]' /> : null}
                             <div className='min-w-0'>
-                              <div className='line-clamp-2 text-[15px] font-semibold leading-5 text-slate-900 dark:text-foreground'>
+                              <div className='line-clamp-2 text-[15px] font-semibold leading-5 text-foreground'>
                                 {formatNodeDisplayName(node.name)}
                               </div>
                               <div className='mt-1 text-xs text-muted-foreground'>
@@ -383,14 +383,14 @@ export function NodeStatusPage() {
 
                           <div className='mt-3 flex flex-wrap gap-2'>
                             {regionBadge ? <Badge variant='secondary'>{regionBadge.label}</Badge> : null}
-                            <div className='inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm dark:border-border/70 dark:bg-background/60 dark:text-foreground'>
+                            <div className='inline-flex items-center gap-2 rounded-xl border border-border/70 bg-card px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm dark:border-border/70 dark:bg-background/60 dark:text-foreground'>
                               <span className='text-[10px] uppercase tracking-[0.14em] text-muted-foreground'>Rate</span>
-                              <span className='text-sm font-semibold text-slate-900 dark:text-foreground'>{formatRate(node.rate)}</span>
+                              <span className='text-sm font-semibold text-foreground'>{formatRate(node.rate)}</span>
                             </div>
                           </div>
 
                           <div className={[
-                            'mt-3 rounded-xl border bg-white/80 px-3 py-2 text-[11px] text-muted-foreground dark:bg-background/60',
+                            'mt-3 rounded-xl border bg-card px-3 py-2 text-[11px] text-muted-foreground dark:bg-background/60',
                             node.online
                               ? 'border-emerald-100/90 dark:border-emerald-500/20'
                               : 'border-rose-100/90 dark:border-rose-500/20',
@@ -422,13 +422,13 @@ export function NodeStatusPage() {
                     return (
                       <div
                         key={String(node.id)}
-                        className='rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 dark:border-border/70 dark:bg-background/30'
+                        className='rounded-2xl border border-border/70 bg-muted/20 p-4 dark:border-border/70 dark:bg-background/30'
                       >
                         <div className='flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between'>
                           <div className='space-y-2.5'>
                             <div className='flex flex-wrap items-center gap-2'>
                               {regionBadge ? <RegionFlag code={regionBadge.code} label={regionBadge.label} className='h-[36px] w-[48px]' /> : null}
-                              <div className='break-words text-lg font-semibold text-slate-900 dark:text-foreground'>{formatNodeDisplayName(node.name)}</div>
+                              <div className='break-words text-lg font-semibold text-foreground'>{formatNodeDisplayName(node.name)}</div>
                               {regionBadge ? <Badge variant='secondary'>{regionBadge.label}</Badge> : null}
                               <Badge variant={node.online ? 'success' : 'destructive'}>{getNodeStatusLabel(node)}</Badge>
                               <Badge variant='outline'>倍率 {formatRate(node.rate)}</Badge>
@@ -463,7 +463,7 @@ export function NodeStatusPage() {
                   })
                 )
               ) : (
-                <div className='rounded-3xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-sm text-muted-foreground dark:border-border/70 dark:bg-background/35'>
+                <div className='rounded-2xl border border-dashed border-slate-200 bg-muted/20 p-6 text-sm text-muted-foreground dark:border-border/70 dark:bg-background/35'>
                   当前筛选条件下没有匹配的节点，试试清空搜索词或切换筛选条件。
                 </div>
               )}

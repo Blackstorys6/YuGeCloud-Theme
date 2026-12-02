@@ -86,8 +86,8 @@ export function DashboardPage() {
 
   return (
     <>
-      <div className='px-4 lg:px-6'>
-        <Card className='overflow-hidden border-slate-200/80 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(244,247,252,0.92))] shadow-sm dark:border-border/70 dark:bg-[linear-gradient(135deg,rgba(17,24,39,0.96),rgba(15,23,42,0.92))]'>
+      <div className='px-5 lg:px-8'>
+        <Card className='overflow-hidden rounded-2xl border-border/70 bg-card shadow-sm'>
           <CardContent className='grid gap-6 p-5 lg:grid-cols-[1.12fr_0.88fr] lg:items-stretch lg:p-6'>
             <div className='flex h-full flex-col space-y-5'>
               <div className='flex flex-wrap items-center gap-2'>
@@ -101,7 +101,7 @@ export function DashboardPage() {
               </div>
 
               <div className='space-y-2'>
-                <CardTitle className='text-[30px] font-semibold tracking-tight text-slate-900 dark:text-foreground'>
+                <CardTitle className='break-words text-2xl font-semibold tracking-tight text-foreground sm:text-[30px]'>
                   欢迎回来，{user?.email ?? '用户'}
                 </CardTitle>
                 <CardDescription className='max-w-xl text-sm leading-6 text-slate-500 dark:text-muted-foreground'>
@@ -110,7 +110,7 @@ export function DashboardPage() {
               </div>
 
               <div className='grid flex-1 content-end gap-2.5 sm:grid-cols-2 xl:grid-cols-3'>
-                <div className='rounded-2xl border border-slate-200/80 bg-white/75 px-3.5 py-4 shadow-sm dark:border-border/70 dark:bg-background/35'>
+                <div className='rounded-xl border border-border/70 bg-background/70 px-4 py-4 shadow-none'>
                   <div className='flex min-h-[92px] flex-col'>
                     <div className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-muted-foreground'>
                       <Layers3 className='size-3.5' /> 当前套餐
@@ -142,7 +142,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className='flex h-full flex-col rounded-3xl border border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(248,250,252,0.88))] p-4 shadow-sm dark:border-border/70 dark:bg-[linear-gradient(180deg,rgba(15,23,42,0.62),rgba(15,23,42,0.42))] lg:p-5'>
+            <div className='flex h-full flex-col rounded-2xl border border-border/70 bg-muted/20 p-4 shadow-none lg:p-5'>
               <div className='flex flex-col items-start gap-3 sm:flex-row sm:justify-between'>
                 <div>
                   <div className='flex items-center gap-2 text-sm font-medium text-slate-900 dark:text-foreground'>
@@ -159,19 +159,19 @@ export function DashboardPage() {
                 </Badge>
               </div>
 
-              <div className='mt-4 rounded-[28px] border border-slate-200/80 bg-white/80 p-4 dark:border-border/70 dark:bg-background/40'>
+              <div className='mt-4 rounded-xl border border-border/70 bg-card p-4'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
                   <div>
                     <div className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-muted-foreground'>
                       <Gauge className='size-3.5 text-primary' /> 使用率
                     </div>
                     <div className='mt-2 flex items-end gap-2'>
-                      <div className='text-[38px] font-semibold tracking-tight text-slate-900 dark:text-foreground'>{usageRate}%</div>
+                      <div className='text-4xl font-semibold tracking-tight tabular-nums text-foreground'>{usageRate}%</div>
                       <div className='pb-1 text-xs text-slate-500 dark:text-muted-foreground'>已用配额</div>
                     </div>
                   </div>
 
-                  <div className='rounded-2xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 text-right dark:border-border/70 dark:bg-background/40'>
+                  <div className='rounded-xl border border-border/70 bg-muted/40 px-3 py-2 text-right'>
                     <div className='text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-muted-foreground'>剩余比例</div>
                     <div className='mt-1 text-lg font-semibold text-slate-900 dark:text-foreground'>{remainingRate}%</div>
                   </div>
@@ -191,7 +191,7 @@ export function DashboardPage() {
               </div>
 
               <div className='mt-3 grid gap-3 sm:grid-cols-2'>
-                <div className='rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-border/70 dark:bg-background/35'>
+                <div className='rounded-xl border border-border/70 bg-card p-4'>
                   <div className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-muted-foreground'>
                     <Zap className='size-3.5 text-primary' /> 已用流量
                   </div>
@@ -212,15 +212,15 @@ export function DashboardPage() {
         </Card>
       </div>
 
-      <section className='space-y-4 px-4 pt-5 lg:px-6 lg:pt-6'>
+      <section className='space-y-4 px-5 pt-7 lg:px-8 lg:pt-8'>
         <div className='flex flex-wrap items-end justify-between gap-3'>
           <div className='space-y-2'>
-            <Badge variant='outline' className='rounded-full border-slate-200/80 bg-white/80 px-2.5 py-1 text-slate-600 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground'>
+            <Badge variant='outline' className='rounded-full border-border/70 bg-muted/40 px-3 py-1 text-muted-foreground'>
               补充指标
             </Badge>
             <div>
-              <h2 className='text-lg font-semibold tracking-tight text-slate-900 dark:text-foreground'>账户提醒与周期信息</h2>
-              <p className='mt-1 text-sm text-slate-500 dark:text-muted-foreground'>补充查看返利、总配额、重置时间与通知设置。</p>
+              <h2 className='text-lg font-semibold tracking-tight text-foreground sm:text-xl'>账户提醒与周期信息</h2>
+              <p className='mt-1 text-sm leading-6 text-muted-foreground'>补充查看返利、总配额、重置时间与通知设置。</p>
             </div>
           </div>
         </div>
@@ -230,7 +230,7 @@ export function DashboardPage() {
         </Suspense>
       </section>
 
-      <section className='space-y-4 px-4 pb-2 pt-6 lg:px-6 lg:pt-7'>
+      <section className='space-y-4 px-5 pb-3 pt-7 lg:px-8 lg:pt-8'>
         <div className='flex flex-wrap items-end justify-between gap-3'>
           <div className='space-y-2'>
             <Badge variant='outline' className='rounded-full border-slate-200/80 bg-white/80 px-2.5 py-1 text-slate-600 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground'>

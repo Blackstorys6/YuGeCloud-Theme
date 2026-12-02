@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { BellRing, CalendarClock, Gift, Layers3, LoaderCircle } from "lucide-react"
 import { toast } from "sonner"
@@ -31,12 +31,6 @@ function getErrorMessage(error: unknown, fallback: string) {
   return fallback
 }
 
-function getDaysUntilNextMonthReset() {
-  const now = new Date()
-  const nextReset = new Date(now.getFullYear(), now.getMonth() + 1, 1)
-  const ms = nextReset.getTime() - now.getTime()
-  return Math.max(0, Math.ceil(ms / (1000 * 60 * 60 * 24)))
-}
 
 type CompactMetricCardProps = {
   title: string
@@ -48,7 +42,7 @@ type CompactMetricCardProps = {
 
 function CompactMetricCard({ title, value, hint, badge, icon }: CompactMetricCardProps) {
   return (
-    <Card className="@container/card flex h-full flex-col">
+    <Card className="@container/card flex h-full flex-col rounded-2xl border-border/70 bg-card shadow-sm">
       <CardHeader className="gap-1.5 pb-2">
         <div className="flex items-center justify-between gap-3">
           <CardDescription>{title}</CardDescription>
@@ -70,14 +64,22 @@ function CompactMetricCard({ title, value, hint, badge, icon }: CompactMetricCar
 
 export function SectionCards() {
   const queryClient = useQueryClient()
-  const { user } = useAuth()
-  const used = user?.d ?? 0
-  const total = user?.transfer_enable ?? 0
-  const usageRate = total ? Math.round((used / total) * 100) : 0
+  const { user, subscribe } = useAuth()
+  const total = subscribe?.transfer_enable ?? user?.transfer_enable
+  const upload = subscribe?.u ?? user?.u
+  const download = subscribe?.d ?? user?.d
+  const used = upload != null && download != null ? upload + download : null
+  const usageRate = total != null && total > 0 && used != null
+    ? Math.min(100, Math.round((used / total) * 100))
+    : null
+  const resetDay = subscribe?.reset_day
+  const resetValue = typeof resetDay === 'number' && Number.isFinite(resetDay)
+    ? `${Math.max(0, Math.ceil(resetDay))} 天`
+    : '--'
+  const resetBadge = typeof resetDay === 'number' ? '按后台规则' : '暂无数据'
   const [remindExpire, setRemindExpire] = useState(user?.remind_expire !== 0)
   const [remindTraffic, setRemindTraffic] = useState(user?.remind_traffic !== 0)
 
-  const resetCountdown = useMemo(() => getDaysUntilNextMonthReset(), [])
   const alertState = remindExpire && remindTraffic
     ? '到期与流量提醒已开启'
     : remindExpire
@@ -121,7 +123,7 @@ export function SectionCards() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">
+    <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
       <CompactMetricCard
         title="邀请返利"
         value={formatCurrency(user?.commission_balance ?? 0)}
@@ -140,13 +142,13 @@ export function SectionCards() {
 
       <CompactMetricCard
         title="流量重置倒计时"
-        value={`${resetCountdown} 天`}
-        hint={`当前使用率 ${usageRate}% · 已用 ${formatBytes(used)}`}
-        badge="每月重置"
+        value={resetValue}
+        hint={`当前使用率 ${usageRate == null ? '--' : `${usageRate}%`} · 已用 ${used == null ? '--' : formatBytes(used)}`}
+        badge={resetBadge}
         icon={<CalendarClock className="size-3.5" />}
       />
 
-      <Card className="@container/card flex h-full flex-col">
+      <Card className="@container/card flex h-full flex-col rounded-2xl border-border/70 bg-card shadow-sm">
         <CardHeader className="gap-2 pb-3">
           <CardDescription>通知提醒</CardDescription>
           <CardTitle className="text-xl font-semibold leading-8 @[250px]/card:text-2xl">
@@ -160,7 +162,7 @@ export function SectionCards() {
           </CardAction>
         </CardHeader>
         <CardContent className="space-y-2 pt-0">
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/70 px-3 py-2.5 dark:border-border/70 dark:bg-background/35">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-muted/20 px-3 py-2.5">
             <div>
               <div className="text-sm font-medium">到期提醒</div>
               <div className="mt-0.5 text-xs text-muted-foreground">套餐到期前邮件通知</div>
@@ -168,7 +170,7 @@ export function SectionCards() {
             <Button
               size="sm"
               variant={remindExpire ? 'default' : 'outline'}
-              className="rounded-full"
+              className="rounded-lg"
               disabled={reminderMutation.isPending}
               onClick={() => handleToggleReminder('expire')}
             >
@@ -176,7 +178,7 @@ export function SectionCards() {
             </Button>
           </div>
 
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/70 px-3 py-2.5 dark:border-border/70 dark:bg-background/35">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-muted/20 px-3 py-2.5">
             <div>
               <div className="text-sm font-medium">流量提醒</div>
               <div className="mt-0.5 text-xs text-muted-foreground">流量接近阈值时邮件通知</div>
@@ -184,7 +186,7 @@ export function SectionCards() {
             <Button
               size="sm"
               variant={remindTraffic ? 'default' : 'outline'}
-              className="rounded-full"
+              className="rounded-lg"
               disabled={reminderMutation.isPending}
               onClick={() => handleToggleReminder('traffic')}
             >

@@ -15,16 +15,16 @@ export function AppShell() {
 
   return (
     <SidebarProvider
-      className='bg-background'
+      className='min-h-svh bg-background'
       style={{
         ['--header-height' as string]: 'calc(var(--spacing) * 12)',
       }}
     >
       <AppSidebar variant='inset' />
-      <SidebarInset>
+      <SidebarInset className='min-w-0 bg-background'>
         <SiteHeader />
         <div className='flex flex-1 flex-col'>
-          <div className='@container/main flex flex-1 flex-col gap-6 py-6'>
+          <div className='@container/main mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-8 py-7'>
             <RouteChunkErrorBoundary resetKey={resetKey}>
               <Suspense fallback={<AppShellOutletFallback />}>
                 <Outlet />

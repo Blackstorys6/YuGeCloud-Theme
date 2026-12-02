@@ -124,7 +124,7 @@ function buildChartGeometry(data: DailyTrafficPoint[], width: number, height: nu
   }
 }
 
-export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClassName = 'inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/80 px-2 py-0.5 text-[11px] text-slate-600 transition-colors hover:bg-slate-50 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground dark:hover:bg-background/50' }: ChartAreaInteractiveProps) {
+export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClassName = 'inline-flex items-center gap-1 rounded-lg border border-border/70 bg-muted/30 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-muted/50' }: ChartAreaInteractiveProps) {
   const isMobile = useIsMobile()
   const [timeRange, setTimeRange] = React.useState('30d')
 
@@ -182,8 +182,8 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
       : [0, Math.floor((chartData.points.length - 1) * 0.25), Math.floor((chartData.points.length - 1) * 0.5), Math.floor((chartData.points.length - 1) * 0.75), chartData.points.length - 1]))
 
   return (
-    <Card className='@container/card overflow-hidden border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,250,252,0.92))] shadow-sm dark:border-border/70 dark:bg-[linear-gradient(180deg,rgba(17,24,39,0.96),rgba(15,23,42,0.92))]'>
-      <CardHeader className='min-w-0 gap-4 border-b border-slate-200/70 pb-5 dark:border-border/60'>
+    <Card className='@container/card overflow-hidden rounded-2xl border-border/70 bg-card shadow-sm'>
+      <CardHeader className='min-w-0 gap-4 border-b border-border/70 pb-5'>
         <div className='flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between'>
           <div className='min-w-0 space-y-3'>
             <div className='flex flex-wrap items-center gap-2'>
@@ -210,14 +210,14 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
               value={timeRange}
               onValueChange={(value) => value && setTimeRange(value)}
               variant='outline'
-              className='hidden rounded-full bg-white/80 p-1 *:data-[slot=toggle-group-item]:rounded-full *:data-[slot=toggle-group-item]:px-4! xl:flex dark:bg-background/35'
+              className='hidden rounded-xl border border-border/70 bg-muted/30 p-1 *:data-[slot=toggle-group-item]:rounded-lg *:data-[slot=toggle-group-item]:px-4! xl:flex'
             >
               <ToggleGroupItem value='30d'>30 天</ToggleGroupItem>
               <ToggleGroupItem value='14d'>14 天</ToggleGroupItem>
               <ToggleGroupItem value='7d'>7 天</ToggleGroupItem>
             </ToggleGroup>
             <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className='flex w-full min-w-0 rounded-full bg-white/85 sm:w-32 xl:hidden dark:bg-background/35' size='sm' aria-label='Select a value'>
+              <SelectTrigger className='flex w-full min-w-0 rounded-xl border-border/70 bg-muted/30 sm:w-32 xl:hidden' size='sm' aria-label='Select a value'>
                 <SelectValue placeholder='30 天' />
               </SelectTrigger>
               <SelectContent className='rounded-xl'>
@@ -230,7 +230,7 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
         </div>
 
         <div className='grid gap-3 sm:grid-cols-2 2xl:grid-cols-3'>
-          <div className='min-w-0 rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-border/70 dark:bg-background/35'>
+          <div className='min-w-0 rounded-xl border border-border/70 bg-muted/20 p-4'>
             <div className='flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-muted-foreground'>
               <ArrowDownToLine className='size-4 shrink-0 text-[var(--chart-1)]' />
               <span>下载总量</span>
@@ -239,7 +239,7 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
             <div className='mt-1 text-sm leading-6 text-slate-500 dark:text-muted-foreground'>所选时间范围内真实下载日志汇总</div>
           </div>
 
-          <div className='min-w-0 rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-border/70 dark:bg-background/35'>
+          <div className='min-w-0 rounded-xl border border-border/70 bg-muted/20 p-4'>
             <div className='flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-muted-foreground'>
               <ArrowUpToLine className='size-4 shrink-0 text-[var(--chart-2)]' />
               <span>上传总量</span>
@@ -248,7 +248,7 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
             <div className='mt-1 text-sm leading-6 text-slate-500 dark:text-muted-foreground'>所选时间范围内真实上传日志汇总</div>
           </div>
 
-          <div className='min-w-0 rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-border/70 dark:bg-background/35 sm:col-span-2 2xl:col-span-1'>
+          <div className='min-w-0 rounded-xl border border-border/70 bg-muted/20 p-4 sm:col-span-2 2xl:col-span-1'>
             <div className='flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-muted-foreground'>
               <Activity className='size-4 shrink-0 text-primary' />
               <span>峰值 / 日均</span>
@@ -263,30 +263,30 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
         {hasData ? (
           <div className='min-w-0'>
             <div className='mb-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-muted-foreground'>
-              <span className='inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/75 px-2.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:border-border/70 dark:bg-background/35'>
+              <span className='inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-2.5 py-1 shadow-none'>
                 <span className='size-2.5 rounded-full bg-[var(--chart-1)]' />
                 下载
               </span>
-              <span className='inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/75 px-2.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:border-border/70 dark:bg-background/35'>
+              <span className='inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-2.5 py-1 shadow-none'>
                 <span className='size-2.5 rounded-full bg-[var(--chart-2)]' />
                 上传
               </span>
               {activePoint ? (
-                <span className='inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-3 py-1 shadow-[0_8px_24px_rgba(15,23,42,0.05)] dark:border-border/70 dark:bg-background/45'>
+                <span className='inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-1 shadow-none'>
                   {formatLongDate(activePoint.date)} · 总量 {formatTrafficCompact(activePoint.total)}
                 </span>
               ) : null}
             </div>
 
-            <div className='relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.86),rgba(248,250,252,0.78))] px-1.5 py-3 dark:border-border/60 dark:bg-[linear-gradient(180deg,rgba(15,23,42,0.4),rgba(15,23,42,0.22))] sm:px-2 sm:py-4'>
+            <div className='relative overflow-hidden rounded-2xl border border-border/70 bg-muted/20 px-1.5 py-3 sm:px-2 sm:py-4'>
               {activePoint ? (
-                <div className='pointer-events-none absolute right-4 top-4 z-10 hidden w-[188px] rounded-[22px] border border-slate-200/80 bg-white/88 p-3 text-xs shadow-[0_18px_50px_rgba(15,23,42,0.12)] backdrop-blur-xl sm:block dark:border-border/70 dark:bg-slate-950/78'>
+                <div className='pointer-events-none absolute right-4 top-4 z-10 hidden w-[188px] rounded-xl border border-border/70 bg-card p-3 text-xs shadow-lg sm:block'>
                   <div className='flex items-start justify-between gap-3'>
                     <div>
                       <div className='font-medium text-slate-900 dark:text-foreground'>{formatLongDate(activePoint.date)}</div>
                       <div className='mt-0.5 text-[11px] text-slate-500 dark:text-muted-foreground'>总量 {formatTrafficCompact(activePoint.total)}</div>
                     </div>
-                    <div className='rounded-full border border-slate-200/80 bg-slate-50/90 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:border-border/70 dark:bg-background/40 dark:text-slate-300'>
+                    <div className='rounded-lg border border-border/70 bg-muted/40 px-2 py-0.5 text-[10px] font-medium text-muted-foreground'>
                       实时
                     </div>
                   </div>
@@ -314,17 +314,17 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
               ) : null}
 
               {activePoint ? (
-                <div className='mb-3 rounded-2xl border border-slate-200/80 bg-white/88 p-3 text-xs shadow-[0_10px_24px_rgba(15,23,42,0.06)] sm:hidden dark:border-border/70 dark:bg-slate-950/70'>
+                <div className='mb-3 rounded-xl border border-border/70 bg-card p-3 text-xs shadow-sm sm:hidden'>
                   <div className='flex items-center justify-between gap-3'>
                     <div className='font-medium text-slate-900 dark:text-foreground'>{formatLongDate(activePoint.date)}</div>
                     <div className='text-[11px] text-slate-500 dark:text-muted-foreground'>总量 {formatTrafficCompact(activePoint.total)}</div>
                   </div>
                   <div className='mt-2 grid grid-cols-2 gap-2'>
-                    <div className='rounded-xl bg-slate-50/80 px-2.5 py-2 dark:bg-background/35'>
+                    <div className='rounded-lg bg-muted/40 px-2.5 py-2'>
                       <div className='text-[10px] text-slate-500 dark:text-muted-foreground'>下载</div>
                       <div className='mt-1 font-medium tabular-nums text-slate-900 dark:text-foreground'>{formatTrafficCompact(activePoint.download)}</div>
                     </div>
-                    <div className='rounded-xl bg-slate-50/80 px-2.5 py-2 dark:bg-background/35'>
+                    <div className='rounded-lg bg-muted/40 px-2.5 py-2'>
                       <div className='text-[10px] text-slate-500 dark:text-muted-foreground'>上传</div>
                       <div className='mt-1 font-medium tabular-nums text-slate-900 dark:text-foreground'>{formatTrafficCompact(activePoint.upload)}</div>
                     </div>
@@ -466,7 +466,7 @@ export function ChartAreaInteractive({ trafficLogs, updatedAtLabel, metaChipClas
             </div>
           </div>
         ) : (
-          <div className='flex h-[320px] items-center justify-center rounded-3xl border border-dashed border-slate-200/80 bg-white/60 text-sm text-slate-500 dark:border-border/60 dark:bg-background/25 dark:text-muted-foreground'>
+          <div className='flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-border/70 bg-muted/20 text-sm text-muted-foreground'>
             当前没有可用的真实流量日志数据
           </div>
         )}

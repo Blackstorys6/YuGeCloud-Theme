@@ -100,13 +100,13 @@ export function TrafficWeeklySummary({ trafficLogs }: TrafficWeeklySummaryProps)
 
   if (!hasRealData) {
     return (
-      <Card>
+      <Card className='rounded-2xl border-border/70 shadow-sm'>
         <CardHeader>
           <CardTitle>最近一周流量使用</CardTitle>
           <CardDescription>Last 7 days of real traffic usage</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className='flex min-h-[240px] items-center justify-center rounded-xl border border-dashed border-slate-200/80 bg-slate-50/50 px-6 text-sm text-slate-500 dark:border-border/70 dark:bg-background/20 dark:text-muted-foreground'>
+          <div className='flex min-h-[240px] items-center justify-center rounded-xl border border-dashed border-border/70 bg-muted/20 px-6 text-sm text-muted-foreground'>
             最近 7 天暂无真实流量数据
           </div>
         </CardContent>
@@ -134,18 +134,18 @@ export function TrafficWeeklySummary({ trafficLogs }: TrafficWeeklySummaryProps)
   const activeItem = chartData.find((item) => item.dateKey === activeDateKey) ?? peakDay
 
   return (
-    <Card className='min-w-0 overflow-hidden'>
+    <Card className='min-w-0 overflow-hidden rounded-2xl border-border/70 shadow-sm'>
       <CardHeader className='min-w-0'>
         <CardTitle>最近一周流量使用</CardTitle>
         <CardDescription>Last 7 days of real traffic usage</CardDescription>
       </CardHeader>
-      <CardContent className='min-w-0 overflow-hidden'>
+      <CardContent className='min-w-0 overflow-hidden rounded-2xl border-border/70 shadow-sm'>
         <div className='mb-4 flex flex-wrap items-center gap-2'>
-          <div className='inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-3 py-1 text-[11px] text-slate-600 shadow-[0_8px_24px_rgba(15,23,42,0.05)] dark:border-border/70 dark:bg-background/45 dark:text-slate-300'>
+          <div className='inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/20 px-3 py-1 text-[11px] text-muted-foreground shadow-none'>
             <span className='size-2 rounded-full bg-[var(--chart-1)]' />
             焦点 {activeItem.fullLabel}
           </div>
-          <div className='inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-3 py-1 text-[11px] text-slate-600 shadow-[0_8px_24px_rgba(15,23,42,0.05)] dark:border-border/70 dark:bg-background/45 dark:text-slate-300'>
+          <div className='inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/20 px-3 py-1 text-[11px] text-muted-foreground shadow-none'>
             峰值 {formatBytes(peakDay.traffic)}
           </div>
         </div>
@@ -161,10 +161,10 @@ export function TrafficWeeklySummary({ trafficLogs }: TrafficWeeklySummaryProps)
                 key={item.dateKey}
                 type='button'
                 className={cn(
-                  'grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl border px-2.5 py-2 text-left transition-all duration-200',
+                  'grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors duration-200',
                   active
-                    ? 'border-slate-300/90 bg-white/90 shadow-[0_14px_30px_rgba(15,23,42,0.08)] dark:border-border dark:bg-background/45'
-                    : 'border-transparent hover:border-slate-200/80 hover:bg-white/60 dark:hover:border-border/70 dark:hover:bg-background/25'
+                    ? 'border-primary/30 bg-muted/30 shadow-none'
+                    : 'border-transparent hover:border-border/70 hover:bg-muted/20'
                 )}
                 onMouseEnter={() => setActiveDateKey(item.dateKey)}
                 onFocus={() => setActiveDateKey(item.dateKey)}
@@ -175,11 +175,11 @@ export function TrafficWeeklySummary({ trafficLogs }: TrafficWeeklySummaryProps)
                     <span className='truncate'>{item.fullLabel}</span>
                     <span className='shrink-0 font-medium tabular-nums text-slate-700 dark:text-slate-200'>{formatBytes(item.traffic)}</span>
                   </div>
-                  <div className='mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10'>
+                  <div className='mt-1.5 h-2.5 overflow-hidden rounded-full bg-muted'>
                     <div
                       className={cn(
-                        'h-full rounded-full transition-[width,filter] duration-200 bg-[linear-gradient(90deg,var(--chart-1),rgba(59,130,246,0.72))]',
-                        active && 'shadow-[0_0_0_1px_rgba(59,130,246,0.2)] saturate-125',
+                        'h-full rounded-full bg-primary transition-[width] duration-200',
+                        active && 'shadow-sm',
                         peak && 'ring-1 ring-sky-200/70 dark:ring-sky-400/20'
                       )}
                       style={{ width: `${barWidth}%` }}

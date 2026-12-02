@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, LoaderCircle } from 'lucide-react'
+import { ArrowRight, LoaderCircle, LockKeyhole } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthEmailInput } from '@/components/auth-email-input'
 import { AuthPasswordInput } from '@/components/auth-password-input'
@@ -14,7 +14,6 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { useAuth } from '@/features/auth/auth-context'
-import { appConfig } from '@/lib/config'
 import { loginSchema, type LoginInput } from '@/lib/api/services/auth'
 
 function getErrorMessage(error: unknown, fallback: string) {
@@ -61,13 +60,15 @@ export function LoginPage() {
   })
 
   return (
-    <form className='flex flex-col gap-7' onSubmit={onSubmit}>
-      <FieldGroup className='gap-6'>
-        <div className='flex flex-col items-center gap-3 text-center'>
-          <div className='inline-flex items-center rounded-full border border-primary/12 bg-primary/8 px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-primary uppercase'>账号登录</div>
-          <div className='space-y-2'>
-            <h1 className='text-3xl font-semibold tracking-tight'>欢迎回到 {appConfig.appName}</h1>
-            <p className='mx-auto max-w-sm text-sm leading-6 text-balance text-muted-foreground'>输入你的邮箱和密码，继续访问账户、订单与服务信息。</p>
+    <form className='flex flex-col gap-5' onSubmit={onSubmit}>
+      <FieldGroup className='gap-5 rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:gap-6 sm:p-6'>
+        <div className='flex items-center gap-3 border-b border-border/70 pb-4'>
+          <div className='flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'>
+            <LockKeyhole className='size-5' />
+          </div>
+          <div className='space-y-0.5'>
+            <h2 className='font-semibold tracking-tight'>账号登录</h2>
+            <p className='text-xs text-muted-foreground'>使用注册邮箱和密码继续</p>
           </div>
         </div>
 
@@ -87,7 +88,7 @@ export function LoginPage() {
         </Field>
 
         {error ? (
-          <FieldError className='rounded-2xl border border-destructive/15 bg-destructive/6 px-4 py-3 text-sm text-destructive shadow-sm dark:border-destructive/20 dark:bg-destructive/10'>
+          <FieldError className='rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive'>
             {error}
           </FieldError>
         ) : null}
@@ -95,17 +96,17 @@ export function LoginPage() {
         <Field>
           <Button
             type='submit'
-            className='w-full rounded-xl shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/20 disabled:translate-y-0 disabled:shadow-none'
+            className='group w-full rounded-xl shadow-sm transition-all duration-200 hover:shadow-md hover:shadow-primary/15'
             disabled={pending}
           >
-            {pending ? <LoaderCircle className='size-4 animate-spin' /> : <ArrowRight className='size-4 transition-transform group-hover/button:translate-x-0.5' />}
-            {pending ? '登录中…' : '登录'}
+            {pending ? <LoaderCircle className='size-4 animate-spin' /> : <ArrowRight className='size-4 transition-transform group-hover:translate-x-1' />}
+            {pending ? '登录中…' : '登录账户'}
           </Button>
         </Field>
 
         <Field>
           <FieldDescription className='text-center'>
-            还没有账户？ <Link to='/register' className='underline underline-offset-4 hover:text-primary'>立即注册</Link>
+            还没有账户？ <Link to='/register' className='font-medium text-primary underline-offset-4 hover:underline'>立即注册</Link>
           </FieldDescription>
         </Field>
       </FieldGroup>

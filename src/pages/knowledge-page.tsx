@@ -167,12 +167,12 @@ function renderKnowledgeBody(body?: string) {
         }
 
         if (line === '---') {
-          return <div key={`divider-${index}`} className='my-1 border-t border-slate-200/80 dark:border-border/70' />
+          return <div key={`divider-${index}`} className='my-1 border-t border-border/70 dark:border-border/70' />
         }
 
         if (/^[^[]+[：:]$/.test(line)) {
           return (
-            <div key={`heading-${index}`} className='pt-1 text-sm font-semibold text-slate-900 dark:text-foreground'>
+            <div key={`heading-${index}`} className='pt-1 text-sm font-semibold text-foreground'>
               {line}
             </div>
           )
@@ -215,7 +215,7 @@ export function KnowledgePage() {
         badge='帮助文档'
         title='帮助文档'
         actions={
-          <Button variant='outline' asChild className='bg-white/90 dark:bg-transparent'>
+          <Button variant='outline' asChild className='bg-card dark:bg-transparent'>
             <a href='#support'>前往获取支持</a>
           </Button>
         }
@@ -225,7 +225,7 @@ export function KnowledgePage() {
         {overviewDocs.map((doc) => {
           const Icon = doc.icon
           return (
-            <Card key={doc.title} className='border-slate-200/90 bg-white/96 shadow-sm dark:border-border/70 dark:bg-card'>
+            <Card key={doc.title} className='border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card'>
               <CardHeader>
                 <div className='mb-3 flex flex-wrap items-center justify-between gap-3'>
                   <div className='flex size-11 items-center justify-center rounded-2xl bg-primary/12 text-primary'>
@@ -250,25 +250,25 @@ export function KnowledgePage() {
       </div>
 
       <div id='knowledge-list' className='px-4 lg:px-6'>
-        <Card className='border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+        <Card className='border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
           <CardHeader>
             <CardTitle>知识库文章</CardTitle>
             <CardDescription>查看知识库文章列表与文档详情。</CardDescription>
           </CardHeader>
           <CardContent className='space-y-3'>
             {knowledgeQuery.isError ? (
-              <div className='rounded-3xl border border-rose-200 bg-rose-50/80 p-6 dark:border-rose-500/30 dark:bg-rose-500/10'>
+              <div className='rounded-2xl border border-rose-200 bg-rose-50/80 p-6 dark:border-rose-500/30 dark:bg-rose-500/10'>
                 <div className='text-base font-medium text-rose-700 dark:text-rose-300'>知识库加载失败</div>
                 <div className='mt-2 text-sm text-rose-600/90 dark:text-rose-200/80'>{getErrorMessage(knowledgeQuery.error, '请稍后重试')}</div>
                 <div className='mt-4'>
-                  <Button variant='outline' className='bg-white/90 dark:bg-transparent' onClick={() => knowledgeQuery.refetch()}>
+                  <Button variant='outline' className='bg-card dark:bg-transparent' onClick={() => knowledgeQuery.refetch()}>
                     重新加载
                   </Button>
                 </div>
               </div>
             ) : knowledgeQuery.isLoading ? (
               Array.from({ length: 3 }).map((_, index) => (
-                <div key={index} className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
+                <div key={index} className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
                   <div className='h-5 w-56 rounded-full bg-slate-200/80 dark:bg-white/10' />
                   <div className='mt-3 h-4 w-32 rounded-full bg-slate-200/60 dark:bg-white/5' />
                 </div>
@@ -279,19 +279,19 @@ export function KnowledgePage() {
                   key={article.id}
                   type='button'
                   onClick={() => openArticle(article)}
-                  className='w-full rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 text-left transition hover:border-primary/30 hover:bg-white dark:border-border/70 dark:bg-background/35 dark:hover:bg-background/50'
+                  className='w-full rounded-2xl border border-border/70 bg-muted/20 p-5 text-left transition hover:border-primary/30 hover:bg-muted/40'
                 >
                   <div className='flex flex-col gap-3 md:flex-row md:items-center md:justify-between'>
                     <div>
-                      <div className='break-words text-base font-semibold text-slate-900 dark:text-foreground'>{article.title}</div>
-                      <div className='mt-2 text-sm text-slate-500 dark:text-muted-foreground'>更新时间：{formatDateTime(article.updated_at)}</div>
+                      <div className='break-words text-base font-semibold text-foreground'>{article.title}</div>
+                      <div className='mt-2 text-sm text-muted-foreground'>更新时间：{formatDateTime(article.updated_at)}</div>
                     </div>
-                    <Badge variant='outline' className='bg-white/90 dark:bg-transparent'>查看详情</Badge>
+                    <Badge variant='outline' className='bg-card dark:bg-transparent'>查看详情</Badge>
                   </div>
                 </button>
               ))
             ) : (
-              <div className='rounded-3xl border border-dashed border-slate-200/80 bg-slate-50/70 p-8 text-center text-sm text-slate-500 dark:border-border/70 dark:bg-background/20 dark:text-muted-foreground'>当前暂无帮助文档。</div>
+              <div className='rounded-2xl border border-dashed border-border/70 bg-muted/20 p-8 text-center text-sm text-slate-500 dark:border-border/70 dark:bg-background/20 dark:text-muted-foreground'>当前暂无帮助文档。</div>
             )}
           </CardContent>
         </Card>
@@ -299,7 +299,7 @@ export function KnowledgePage() {
 
       <div id='client-tutorials' className='grid gap-4 px-4 lg:px-6 lg:grid-cols-2'>
         {tutorials.map((tutorial) => (
-          <Card key={tutorial.id} id={tutorial.id} className='scroll-mt-24 border-slate-200/90 bg-white/96 shadow-sm dark:border-border/70 dark:bg-card'>
+          <Card key={tutorial.id} id={tutorial.id} className='scroll-mt-24 border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card'>
             <CardHeader className='space-y-3'>
               <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
                 <Badge variant='outline'>{tutorial.tag}</Badge>
@@ -324,7 +324,7 @@ export function KnowledgePage() {
 
       <div id='support' className='px-4 lg:px-6'>
         <div className='grid gap-6 xl:grid-cols-[1.1fr_0.9fr]'>
-          <Card className='border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+          <Card className='border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
             <CardHeader>
               <div className='mb-3 flex items-center gap-3'>
                 <div className='flex size-11 items-center justify-center rounded-2xl bg-primary/12 text-primary'>
@@ -338,39 +338,39 @@ export function KnowledgePage() {
             </CardHeader>
             <CardContent className='space-y-3'>
               {noticesQuery.isError ? (
-                <div className='rounded-3xl border border-rose-200 bg-rose-50/80 p-6 dark:border-rose-500/30 dark:bg-rose-500/10'>
+                <div className='rounded-2xl border border-rose-200 bg-rose-50/80 p-6 dark:border-rose-500/30 dark:bg-rose-500/10'>
                   <div className='text-base font-medium text-rose-700 dark:text-rose-300'>支持公告加载失败</div>
                   <div className='mt-2 text-sm text-rose-600/90 dark:text-rose-200/80'>{getErrorMessage(noticesQuery.error, '请稍后重试')}</div>
                   <div className='mt-4'>
-                    <Button variant='outline' className='bg-white/90 dark:bg-transparent' onClick={() => noticesQuery.refetch()}>
+                    <Button variant='outline' className='bg-card dark:bg-transparent' onClick={() => noticesQuery.refetch()}>
                       重新加载
                     </Button>
                   </div>
                 </div>
               ) : noticesQuery.isLoading ? (
                 Array.from({ length: 2 }).map((_, index) => (
-                  <div key={index} className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
+                  <div key={index} className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
                     <div className='h-5 w-40 rounded-full bg-slate-200/80 dark:bg-white/10' />
                     <div className='mt-3 h-4 w-full rounded-full bg-slate-200/60 dark:bg-white/5' />
                   </div>
                 ))
               ) : notices.length > 0 ? (
                 notices.map((notice) => (
-                  <div key={notice.id} className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35'>
+                  <div key={notice.id} className='rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35'>
                     <div className='flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between'>
-                      <div className='break-words font-medium text-slate-900 dark:text-foreground'>{notice.title}</div>
-                      <div className='text-sm text-slate-500 dark:text-muted-foreground'>{formatDateTime(notice.created_at)}</div>
+                      <div className='break-words font-medium text-foreground'>{notice.title}</div>
+                      <div className='text-sm text-muted-foreground'>{formatDateTime(notice.created_at)}</div>
                     </div>
-                    <div className='mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600 dark:text-muted-foreground'>{notice.content}</div>
+                    <div className='mt-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground'>{notice.content}</div>
                   </div>
                 ))
               ) : (
-                <div className='rounded-3xl border border-dashed border-slate-200/80 bg-slate-50/70 p-8 text-center text-sm text-slate-500 dark:border-border/70 dark:bg-background/20 dark:text-muted-foreground'>当前暂无支持公告。</div>
+                <div className='rounded-2xl border border-dashed border-border/70 bg-muted/20 p-8 text-center text-sm text-slate-500 dark:border-border/70 dark:bg-background/20 dark:text-muted-foreground'>当前暂无支持公告。</div>
               )}
             </CardContent>
           </Card>
 
-          <Card className='border-slate-200/90 bg-white/96 shadow-lg shadow-slate-200/60 dark:border-border/70 dark:bg-card dark:shadow-none'>
+          <Card className='border-border/70 bg-card shadow-sm dark:border-border/70 dark:bg-card dark:shadow-none'>
             <CardHeader>
               <div className='mb-3 flex size-11 items-center justify-center rounded-2xl bg-primary/12 text-primary'>
                 <LifeBuoy className='size-5' />
@@ -379,14 +379,14 @@ export function KnowledgePage() {
               <CardDescription>需要人工协助时，可直接提交工单。</CardDescription>
             </CardHeader>
             <CardContent className='space-y-4'>
-              <div className='rounded-3xl border border-slate-200/80 bg-slate-50/85 p-5 text-sm leading-6 text-slate-600 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground'>
+              <div className='rounded-2xl border border-border/70 bg-muted/20 p-5 text-sm leading-6 text-slate-600 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground'>
                 如需进一步协助，可直接前往工单页提交问题。
               </div>
               <div className='space-y-3'>
                 <Button asChild className='w-full rounded-2xl'>
                   <Link to='/tickets'>前往工单页获取支持</Link>
                 </Button>
-                <Button asChild variant='outline' className='w-full rounded-2xl bg-white/90 dark:bg-transparent'>
+                <Button asChild variant='outline' className='w-full rounded-2xl bg-card dark:bg-transparent'>
                   <a href='#knowledge-list'>先查看帮助文档</a>
                 </Button>
               </div>
@@ -396,8 +396,8 @@ export function KnowledgePage() {
       </div>
 
       <Dialog open={articleDialogOpen} onOpenChange={setArticleDialogOpen}>
-        <DialogContent className='flex max-h-[88vh] w-[min(96vw,72rem)] max-w-6xl flex-col overflow-hidden border-slate-200/90 bg-white/96 p-0 shadow-2xl shadow-slate-200/70 dark:border-border dark:bg-card dark:shadow-black/30'>
-          <DialogHeader className='shrink-0 border-b border-slate-200/80 px-6 py-5 text-left dark:border-border/70 sm:px-8'>
+        <DialogContent className='flex max-h-[88vh] w-[min(96vw,72rem)] max-w-6xl flex-col overflow-hidden border-border/70 bg-card p-0 shadow-md dark:border-border dark:bg-card dark:shadow-black/30'>
+          <DialogHeader className='shrink-0 border-b border-border/70 px-6 py-5 text-left dark:border-border/70 sm:px-8'>
             <DialogTitle className='pr-8 text-xl leading-8 sm:text-2xl'>
               {articleDetailQuery.data?.title ?? '文档详情'}
             </DialogTitle>
@@ -415,7 +415,7 @@ export function KnowledgePage() {
                 <div className='h-20 rounded-2xl bg-slate-100/70 dark:bg-white/5' />
               </div>
             ) : (
-              <div className='mx-auto max-w-4xl rounded-2xl border border-slate-200/80 bg-slate-50/85 p-5 dark:border-border/70 dark:bg-background/35 sm:p-7'>
+              <div className='mx-auto max-w-4xl rounded-2xl border border-border/70 bg-muted/20 p-5 dark:border-border/70 dark:bg-background/35 sm:p-7'>
                 {renderKnowledgeBody(articleDetailQuery.data?.body)}
               </div>
             )}

@@ -37,3 +37,10 @@ export async function getPlans() {
   const response = await apiClient.get<ApiEnvelope<Plan[]>>('/api/v1/user/plan/fetch');
   return response.data.data;
 }
+
+
+// 首页公开展示套餐：不依赖用户登录
+export async function getPublicPlans() {
+  const response = await apiClient.get<ApiEnvelope<Plan[]>>('/api/v1/guest/plan/fetch');
+  return response.data.data;
+}

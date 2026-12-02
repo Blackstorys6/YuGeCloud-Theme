@@ -169,7 +169,7 @@ export function PlansPage() {
         badge='订购套餐'
         title='订购套餐'
         actions={
-          <Button variant='outline' className='rounded-full bg-white/90 dark:bg-transparent'>
+          <Button variant='outline' className='rounded-lg border-border/70 bg-card'>
             <IconCreditCard className='size-4' />
             管理当前套餐
           </Button>
@@ -179,10 +179,10 @@ export function PlansPage() {
       <div className='px-4 lg:px-6'>
         <div className='mx-auto max-w-4xl text-center'>
           <div className='space-y-3'>
-            <h2 className='text-4xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>选择适合你的套餐</h2>
+            <h2 className='text-4xl font-semibold tracking-tight text-foreground'>选择适合你的套餐</h2>
           </div>
 
-          <div className='mt-4 inline-flex flex-col items-center justify-center gap-1 rounded-3xl border border-slate-200/80 bg-white/80 px-4 py-3 text-sm text-slate-500 shadow-sm sm:flex-row sm:flex-wrap sm:gap-2 sm:rounded-full sm:py-2 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground'>
+          <div className='mt-4 inline-flex flex-col items-center justify-center gap-1 rounded-3xl border border-border/70 bg-white/80 px-4 py-3 text-sm text-slate-500 shadow-sm sm:flex-row sm:flex-wrap sm:gap-2 sm:rounded-full sm:py-2 dark:border-border/70 dark:bg-background/35 dark:text-muted-foreground'>
             <span className='break-all text-center sm:text-left'>当前套餐：{currentPlanName}</span>
             <span className='hidden sm:inline'>·</span>
             <span className='text-center sm:text-left'>到期时间：{formatDateTime(currentExpireAt)}</span>
@@ -213,7 +213,7 @@ export function PlansPage() {
           ) : null}
 
           {latestProcessingOrder ? (
-            <div className='mx-auto mt-4 flex max-w-3xl flex-col gap-3 rounded-3xl border border-violet-200/80 bg-white/96 px-5 py-4 text-left shadow-sm dark:border-violet-500/30 dark:bg-slate-950/55'>
+            <div className='mx-auto mt-4 flex max-w-3xl flex-col gap-3 rounded-2xl border border-border/70 bg-muted/20 px-5 py-4 text-left shadow-sm'>
               <div className='flex flex-wrap items-center gap-2'>
                 <Badge variant='outline' className='border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/12 dark:text-violet-300'>
                   检测到开通中订单
@@ -242,13 +242,13 @@ export function PlansPage() {
         <div className='px-4 lg:px-6'>
           <div className='mx-auto max-w-6xl space-y-6'>
             <div className='space-y-3 text-center'>
-              <div className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>周期套餐</div>
-              <div className='text-sm text-slate-500 dark:text-muted-foreground'>按周期选择月付、季付、半年付或更长期限的套餐方案。</div>
+              <div className='text-2xl font-semibold tracking-tight text-foreground'>周期套餐</div>
+              <div className='text-sm text-muted-foreground'>按周期选择月付、季付、半年付或更长期限的套餐方案。</div>
             </div>
 
             {availableRecurringOptions.length ? (
               <div className='flex justify-center'>
-                <div className='grid w-full gap-2 rounded-3xl border border-slate-200/80 bg-white/96 p-2 shadow-sm sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center sm:rounded-full sm:p-1.5 dark:border-border/70 dark:bg-card'>
+                <div className='grid w-full gap-2 rounded-xl border border-border/70 bg-muted/20 p-1.5 shadow-none sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center'>
                   {availableRecurringOptions.map((option) => {
                     const active = activeRecurringPeriod === option.key
                     return (
@@ -256,10 +256,10 @@ export function PlansPage() {
                         key={option.key}
                         type='button'
                         onClick={() => setSelectedRecurringPeriod(option.key)}
-                        className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm transition sm:w-auto sm:rounded-full ${
+                        className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm transition sm:w-auto ${
                           active
-                            ? 'bg-slate-900 text-white shadow-sm dark:bg-primary dark:text-primary-foreground'
-                            : 'text-slate-500 hover:bg-slate-100 dark:text-muted-foreground dark:hover:bg-background/60'
+                            ? 'bg-primary text-primary-foreground shadow-sm'
+                            : 'text-muted-foreground hover:bg-muted'
                         }`}
                       >
                         <span>{option.label}</span>
@@ -291,15 +291,15 @@ export function PlansPage() {
                 return (
                   <Card
                     key={plan.id}
-                    className={`relative flex h-full flex-col rounded-[2rem] border bg-white/98 shadow-sm transition-all dark:border-border/70 dark:bg-card ${
+                    className={`relative flex h-full flex-col rounded-2xl border border-border/70 bg-card shadow-sm transition-colors ${
                       isRecommended
-                        ? 'border-slate-900 shadow-xl shadow-slate-200/55 xl:-translate-y-3 dark:border-primary dark:shadow-none'
-                        : 'border-slate-200/80'
+                        ? 'border-primary/40 shadow-md border-primary/40 shadow-md'
+                        : 'border-border/70'
                     } ${isCurrent ? 'ring-1 ring-sky-200 dark:ring-sky-500/20' : ''}`}
                   >
                     {isRecommended ? (
                       <div className='absolute inset-x-0 -top-3 flex justify-center'>
-                        <Badge className='rounded-full border-slate-900 bg-slate-900 px-4 py-1 text-white shadow-sm dark:border-primary dark:bg-primary dark:text-primary-foreground'>
+                        <Badge className='rounded-lg border-primary bg-primary px-4 py-1 text-primary-foreground shadow-none'>
                           最受欢迎
                         </Badge>
                       </div>
@@ -308,30 +308,30 @@ export function PlansPage() {
                     <CardContent className='flex flex-1 flex-col p-8'>
                       <div className='space-y-3'>
                         <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-                          <div className='break-words text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>{plan.name}</div>
+                          <div className='break-words text-2xl font-semibold tracking-tight text-foreground'>{plan.name}</div>
                           {isCurrent ? (
                             <Badge variant='outline' className='rounded-full border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300'>
                               当前套餐
                             </Badge>
                           ) : null}
                         </div>
-                        <p className='min-h-12 text-sm leading-6 text-slate-500 dark:text-muted-foreground'>
+                        <p className='min-h-12 text-sm leading-6 text-muted-foreground'>
                           {plan.content || '适合稳定访问与多设备连接场景。'}
                         </p>
                       </div>
 
                       <div className='mt-10 space-y-3'>
                         <div className='flex flex-wrap items-end gap-2'>
-                          <span className='text-5xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>{formatCurrency(displayPrice)}</span>
-                          <span className='pb-2 text-sm text-slate-500 dark:text-muted-foreground'>{activeOption.cycleSuffix}</span>
+                          <span className='text-5xl font-semibold tracking-tight text-foreground'>{formatCurrency(displayPrice)}</span>
+                          <span className='pb-2 text-sm text-muted-foreground'>{activeOption.cycleSuffix}</span>
                         </div>
-                        <div className='flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-muted-foreground'>
+                        <div className='flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground'>
                           {recurringPeriods.map((option) => (
                             <span key={option.key}>{option.shortLabel} {formatCurrency(getPlanPrice(plan, option.key))}</span>
                           ))}
                         </div>
                         {yearSaving ? (
-                          <div className='inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'>
+                          <div className='inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-1 text-xs text-muted-foreground'>
                             <IconSparkles className='size-3.5' />
                             年付预计节省 {formatCurrency(yearSaving)}
                           </div>
@@ -342,7 +342,7 @@ export function PlansPage() {
                         onClick={() => handlePurchase(plan, cardPeriod, '当前套餐不支持该计费周期')}
                         disabled={createOrderMutation.isPending || displayPrice == null}
                         variant={isRecommended || cardPeriod === 'year_price' ? 'default' : 'outline'}
-                        className={`mt-8 h-11 w-full rounded-2xl text-sm font-medium transition-all disabled:cursor-not-allowed disabled:opacity-55 ${
+                        className={`mt-8 h-11 w-full rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${
                           isRecommended
                             ? 'bg-slate-900 text-white shadow-[0_12px_30px_-16px_rgba(15,23,42,0.45)] hover:bg-slate-800 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90'
                             : cardPeriod === 'year_price'
@@ -364,10 +364,10 @@ export function PlansPage() {
                       <div className='mt-8 h-px bg-slate-200/80 dark:bg-border' />
 
                       <div className='mt-6 space-y-4'>
-                        <div className='text-sm font-medium text-slate-900 dark:text-foreground'>包含内容</div>
+                        <div className='text-sm font-medium text-foreground'>包含内容</div>
                         <div className='space-y-3'>
                           {highlights.map((item) => (
-                            <div key={item} className='flex items-center gap-2 text-sm text-slate-600 dark:text-muted-foreground'>
+                            <div key={item} className='flex items-center gap-2 text-sm text-muted-foreground'>
                               <IconCheck className='size-4 text-slate-900 dark:text-primary' />
                               <span>{item}</span>
                             </div>
@@ -375,7 +375,7 @@ export function PlansPage() {
                         </div>
                       </div>
 
-                      <div className='mt-6 text-sm leading-6 text-slate-500 dark:text-muted-foreground'>
+                      <div className='mt-6 text-sm leading-6 text-muted-foreground'>
                         {isCurrent
                           ? '你当前正在使用这个套餐，可按到期时间决定是否续费或升级。'
                           : cardPeriod === 'year_price'
@@ -397,8 +397,8 @@ export function PlansPage() {
         <div className='px-4 lg:px-6'>
           <div className='mx-auto max-w-6xl space-y-6'>
             <div className='space-y-3 text-center'>
-              <div className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>一次性套餐</div>
-              <div className='text-sm text-slate-500 dark:text-muted-foreground'>适合按流量购买、临时加量或一次性资源补充场景。</div>
+              <div className='text-2xl font-semibold tracking-tight text-foreground'>一次性套餐</div>
+              <div className='text-sm text-muted-foreground'>适合按流量购买、临时加量或一次性资源补充场景。</div>
             </div>
 
             <div className='grid gap-6 xl:grid-cols-3'>
@@ -412,15 +412,15 @@ export function PlansPage() {
                 return (
                   <Card
                     key={plan.id}
-                    className={`relative flex h-full flex-col rounded-[2rem] border bg-white/98 shadow-sm transition-all dark:border-border/70 dark:bg-card ${
+                    className={`relative flex h-full flex-col rounded-2xl border border-border/70 bg-card shadow-sm transition-colors ${
                       isRecommended
-                        ? 'border-slate-900 shadow-xl shadow-slate-200/55 xl:-translate-y-3 dark:border-primary dark:shadow-none'
-                        : 'border-slate-200/80'
+                        ? 'border-primary/40 shadow-md border-primary/40 shadow-md'
+                        : 'border-border/70'
                     }`}
                   >
                     {isRecommended ? (
                       <div className='absolute inset-x-0 -top-3 flex justify-center'>
-                        <Badge className='rounded-full border-slate-900 bg-slate-900 px-4 py-1 text-white shadow-sm dark:border-primary dark:bg-primary dark:text-primary-foreground'>
+                        <Badge className='rounded-lg border-primary bg-primary px-4 py-1 text-primary-foreground shadow-none'>
                           最受欢迎
                         </Badge>
                       </div>
@@ -428,20 +428,20 @@ export function PlansPage() {
                     <CardContent className='flex flex-1 flex-col p-8'>
                       <div className='space-y-3'>
                         <div className='flex flex-wrap items-center gap-2'>
-                          <div className='break-words text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>{plan.name}</div>
-                          <Badge variant='outline' className='rounded-full bg-white/90 dark:bg-transparent'>一次性</Badge>
+                          <div className='break-words text-2xl font-semibold tracking-tight text-foreground'>{plan.name}</div>
+                          <Badge variant='outline' className='rounded-lg border-border/70 bg-card'>一次性</Badge>
                         </div>
-                        <p className='min-h-12 text-sm leading-6 text-slate-500 dark:text-muted-foreground'>
+                        <p className='min-h-12 text-sm leading-6 text-muted-foreground'>
                           {plan.content || '适合临时补充流量与短期扩容。'}
                         </p>
                       </div>
 
                       <div className='mt-10 space-y-3'>
                         <div className='flex flex-wrap items-end gap-2'>
-                          <span className='text-5xl font-semibold tracking-tight text-slate-900 dark:text-foreground'>{formatCurrency(primaryPrice ?? 0)}</span>
-                          <span className='pb-2 text-sm text-slate-500 dark:text-muted-foreground'>{primaryPeriod?.label ?? '/ 一次性'}</span>
+                          <span className='text-5xl font-semibold tracking-tight text-foreground'>{formatCurrency(primaryPrice ?? 0)}</span>
+                          <span className='pb-2 text-sm text-muted-foreground'>{primaryPeriod?.label ?? '/ 一次性'}</span>
                         </div>
-                        <div className='flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-muted-foreground'>
+                        <div className='flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground'>
                           {oneTimePeriods.map((option) => (
                             <span key={option.key}>{option.summaryLabel} {formatCurrency(getPlanPrice(plan, option.key))}</span>
                           ))}
@@ -452,7 +452,7 @@ export function PlansPage() {
                         onClick={() => primaryPeriod ? handlePurchase(plan, primaryPeriod.key) : undefined}
                         disabled={createOrderMutation.isPending || primaryPeriod == null || primaryPrice == null}
                         variant={isRecommended ? 'default' : 'outline'}
-                        className={`mt-8 h-11 w-full rounded-2xl text-sm font-medium transition-all disabled:cursor-not-allowed disabled:opacity-55 ${
+                        className={`mt-8 h-11 w-full rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${
                           isRecommended
                             ? 'bg-slate-900 text-white shadow-[0_12px_30px_-16px_rgba(15,23,42,0.45)] hover:bg-slate-800 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90'
                             : 'bg-white/90 dark:bg-transparent'
@@ -470,10 +470,10 @@ export function PlansPage() {
                       <div className='mt-8 h-px bg-slate-200/80 dark:bg-border' />
 
                       <div className='mt-6 space-y-4'>
-                        <div className='text-sm font-medium text-slate-900 dark:text-foreground'>包含内容</div>
+                        <div className='text-sm font-medium text-foreground'>包含内容</div>
                         <div className='space-y-3'>
                           {highlights.map((item) => (
-                            <div key={item} className='flex items-center gap-2 text-sm text-slate-600 dark:text-muted-foreground'>
+                            <div key={item} className='flex items-center gap-2 text-sm text-muted-foreground'>
                               <IconCheck className='size-4 text-slate-900 dark:text-primary' />
                               <span>{item}</span>
                             </div>
@@ -481,7 +481,7 @@ export function PlansPage() {
                         </div>
                       </div>
 
-                      <div className='mt-6 text-sm leading-6 text-slate-500 dark:text-muted-foreground'>
+                      <div className='mt-6 text-sm leading-6 text-muted-foreground'>
                         一次性套餐更适合短期补充与按需购买，不会受周期切换限制。
                       </div>
                     </CardContent>
