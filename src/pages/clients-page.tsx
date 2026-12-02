@@ -333,7 +333,22 @@ export function ClientsPage() {
   return (
     <>
       <div className='space-y-6'>
-        <PageHeader badge='订阅中心' title='订阅中心' />
+        <PageHeader badge='客户端下载' title='客户端下载' />
+
+        <div className='px-4 lg:px-6'>
+          <a
+            href='/knowledge#client-tutorials'
+            className='group flex items-center justify-between gap-4 rounded-2xl border border-primary/20 bg-primary/5 p-4 transition hover:border-primary/40 hover:bg-primary/10 sm:p-5'
+          >
+            <div className='min-w-0'>
+              <div className='font-semibold text-foreground'>客户端订阅导入教程</div>
+              <p className='mt-1 text-sm leading-6 text-muted-foreground'>
+                不知道如何导入订阅？点击查看各客户端的详细操作步骤。
+              </p>
+            </div>
+            <IconExternalLink className='size-5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5' />
+          </a>
+        </div>
 
         <div className='px-4 lg:px-6'>
           <Card className='overflow-hidden border-emerald-200/80 bg-gradient-to-r from-emerald-50 via-white to-sky-50 shadow-lg shadow-slate-200/50 dark:border-emerald-500/25 dark:from-emerald-500/10 dark:via-card dark:to-sky-500/10 dark:shadow-none'>

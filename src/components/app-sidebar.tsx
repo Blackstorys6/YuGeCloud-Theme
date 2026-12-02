@@ -161,7 +161,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain
           items={[
             { title: "用户中心", url: "/dashboard", icon: IconDashboard },
-            { title: "订阅中心", url: "/clients", icon: IconLink },
+            { title: "客户端下载", url: "/clients", icon: IconLink },
             { title: "订购套餐", url: "/plans", icon: IconCreditCard },
             { title: "节点状态", url: "/node-status", icon: IconRoute },
             { title: "订单中心", url: "/orders", icon: IconReceipt },

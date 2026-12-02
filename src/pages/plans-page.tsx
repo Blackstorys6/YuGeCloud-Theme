@@ -24,10 +24,10 @@ const recurringPeriodOptions: Array<{
   cycleSuffix: string
   badge?: string
 }> = [
-  { key: 'month_price', label: '月付', shortLabel: '月付', cycleSuffix: '/ 月' },
+  { key: 'month_price', label: '月付', shortLabel: '月付', cycleSuffix: '/ 月', badge: '推荐' },
   { key: 'quarter_price', label: '季付', shortLabel: '季付', cycleSuffix: '/ 季' },
   { key: 'half_year_price', label: '半年付', shortLabel: '半年付', cycleSuffix: '/ 半年' },
-  { key: 'year_price', label: '年付', shortLabel: '年付', cycleSuffix: '/ 年', badge: '推荐' },
+  { key: 'year_price', label: '年付', shortLabel: '年付', cycleSuffix: '/ 年' },
   { key: 'two_year_price', label: '两年付', shortLabel: '两年付', cycleSuffix: '/ 2 年' },
   { key: 'three_year_price', label: '三年付', shortLabel: '三年付', cycleSuffix: '/ 3 年' },
 ]
@@ -107,7 +107,7 @@ export function PlansPage() {
   const queryClient = useQueryClient()
   const plansQuery = useQuery({ queryKey: ['plans'], queryFn: getPlans })
   const ordersQuery = useQuery({ queryKey: ['orders'], queryFn: getOrders })
-  const [selectedRecurringPeriod, setSelectedRecurringPeriod] = useState<RecurringPeriodKey>('year_price')
+  const [selectedRecurringPeriod, setSelectedRecurringPeriod] = useState<RecurringPeriodKey>('month_price')
 
   const plans = useMemo(() => plansQuery.data ?? [], [plansQuery.data])
   const orders = useMemo(() => ordersQuery.data ?? [], [ordersQuery.data])
@@ -118,15 +118,15 @@ export function PlansPage() {
   const currentPlanName = subscribe?.plan ?? user?.plan ?? '未选择套餐'
   const currentExpireAt = subscribe?.expired_at ?? user?.expired_at
   const recurringPlans = useMemo(() => plans.filter((plan) => getRecurringPeriods(plan).length > 0), [plans])
-  const oneTimePlans = useMemo(() => plans.filter((plan) => getRecurringPeriods(plan).length === 0 && getOneTimePeriods(plan).length > 0), [plans])
+  const oneTimePlans = useMemo(() => plans.filter((plan) => hasPrice(plan.reset_price) || (getRecurringPeriods(plan).length === 0 && hasPrice(plan.onetime_price))), [plans])
   const availableRecurringOptions = useMemo(
     () => recurringPeriodOptions.filter((option) => recurringPlans.some((plan) => hasPrice(plan[option.key]))),
     [recurringPlans],
   )
   const activeRecurringPeriod = availableRecurringOptions.some((option) => option.key === selectedRecurringPeriod)
     ? selectedRecurringPeriod
-    : (availableRecurringOptions.find((option) => option.key === 'year_price')?.key ?? availableRecurringOptions[0]?.key ?? 'year_price')
-  const recommendedPlanId = useMemo(() => recurringPlans[1]?.id ?? recurringPlans[0]?.id ?? plans[0]?.id ?? null, [plans, recurringPlans])
+    : (availableRecurringOptions.find((option) => option.key === 'month_price')?.key ?? availableRecurringOptions[0]?.key ?? 'month_price')
+  const recommendedPlanId = useMemo(() => recurringPlans.find((plan) => plan.name.includes('基础套餐'))?.id ?? recurringPlans[0]?.id ?? null, [recurringPlans])
   const recommendedOneTimePlanId = useMemo(() => {
     const addOnPlans = oneTimePlans.filter((plan) => hasPrice(plan.onetime_price))
     if (!addOnPlans.length) return null
@@ -341,12 +341,11 @@ export function PlansPage() {
                       <Button
                         onClick={() => handlePurchase(plan, cardPeriod, '当前套餐不支持该计费周期')}
                         disabled={createOrderMutation.isPending || displayPrice == null}
-                        variant={isRecommended || cardPeriod === 'year_price' ? 'default' : 'outline'}
+                        variant={isRecommended ? 'default' : 'outline'}
                         className={`mt-8 h-11 w-full rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${
                           isRecommended
                             ? 'bg-slate-900 text-white shadow-[0_12px_30px_-16px_rgba(15,23,42,0.45)] hover:bg-slate-800 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90'
-                            : cardPeriod === 'year_price'
-                              ? 'bg-slate-900/95 text-white hover:bg-slate-800 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90'
+
                               : 'bg-white/90 dark:bg-transparent'
                         }`}
                       >
@@ -378,8 +377,7 @@ export function PlansPage() {
                       <div className='mt-6 text-sm leading-6 text-muted-foreground'>
                         {isCurrent
                           ? '你当前正在使用这个套餐，可按到期时间决定是否续费或升级。'
-                          : cardPeriod === 'year_price'
-                            ? '推荐优先看年付，整体价格通常更划算。'
+
                             : isRecommended
                               ? '这是更均衡的选择，适合多数用户长期使用。'
                               : '如果你的设备数或流量需求较低，这个档位会更划算。'}
@@ -404,7 +402,7 @@ export function PlansPage() {
             <div className='grid gap-6 xl:grid-cols-3'>
               {oneTimePlans.map((plan) => {
                 const oneTimePeriods = getOneTimePeriods(plan)
-                const primaryPeriod = oneTimePeriods[0]
+                const primaryPeriod = oneTimePeriods.find((option) => option.key === 'reset_price') ?? oneTimePeriods[0]
                 const primaryPrice = primaryPeriod ? getPlanPrice(plan, primaryPeriod.key) : null
                 const highlights = getPlanHighlights(plan.name, plan.transfer_enable, 'oneTime')
                 const isRecommended = plan.id === recommendedOneTimePlanId
@@ -418,13 +416,6 @@ export function PlansPage() {
                         : 'border-border/70'
                     }`}
                   >
-                    {isRecommended ? (
-                      <div className='absolute inset-x-0 -top-3 flex justify-center'>
-                        <Badge className='rounded-lg border-primary bg-primary px-4 py-1 text-primary-foreground shadow-none'>
-                          最受欢迎
-                        </Badge>
-                      </div>
-                    ) : null}
                     <CardContent className='flex flex-1 flex-col p-8'>
                       <div className='space-y-3'>
                         <div className='flex flex-wrap items-center gap-2'>

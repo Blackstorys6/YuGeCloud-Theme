@@ -22,9 +22,16 @@ confirm() {
 }
 
 is_backup() {
-  case "$1" in
-    *.bak|*.backup|*.before-*) return 0 ;;
-    *) return 1 ;;
+  local name
+  name="$(basename -- "$1")"
+
+  case "$name" in
+    *.bak|*.backup|*.backup-*|*.before-*|*.bak.*|*.backup.*)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
   esac
 }
 
@@ -39,8 +46,14 @@ BRANCH="$(git branch --show-current)"
 
 echo "[通过] 仓库和分支检查"
 
-# 2. 暂存所有已跟踪文件的修改
-git add -u
+# 2. 暂存已跟踪文件的修改，排除所有备份文件
+while IFS= read -r -d '' file; do
+  if is_backup "$file"; then
+    echo "[跳过备份] $file"
+    continue
+  fi
+  git add -u -- "$file"
+done < <(git diff --name-only -z)
 
 # 3. 自动暂存新增文件，排除备份
 while IFS= read -r -d '' file; do
@@ -51,11 +64,18 @@ while IFS= read -r -d '' file; do
   git add -- "$file"
 done < <(git ls-files --others --exclude-standard -z)
 
-# 4. 从暂存区排除历史备份（不删除本地文件）
+# 4. 统一排除暂存区中的所有备份文件
 while IFS= read -r -d '' file; do
   if is_backup "$file"; then
     git restore --staged -- "$file"
     echo "[取消暂存备份] $file"
+  fi
+done < <(git diff --cached --name-only -z)
+
+# 再次检查，确保没有备份文件进入提交
+while IFS= read -r -d '' file; do
+  if is_backup "$file"; then
+    fail "备份文件仍在暂存区：$file"
   fi
 done < <(git diff --cached --name-only -z)
 
