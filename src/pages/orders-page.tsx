@@ -426,15 +426,32 @@ export function OrdersPage() {
                     <div className='flex flex-col gap-1 text-base font-semibold text-slate-900 sm:flex-row sm:items-center sm:justify-between dark:text-foreground'><span>总计</span><span>{formatCurrency(detail.total_amount)}</span></div>
                   </div>
 
-                  <div className='flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap'>
-                    {detail.status === 0 ? (
-                      <>
-                        <Button className='w-full sm:w-auto' onClick={() => setPaymentDialogOpen(true)} disabled={checkoutOrderMutation.isPending}>继续支付</Button>
+                  {detail.status === 0 ? (
+                    <>
+                      <div className='space-y-3 rounded-2xl border border-amber-200 bg-amber-50/90 p-5 dark:border-amber-500/30 dark:bg-amber-500/10'>
+                        <div className='flex items-center gap-2 font-semibold text-amber-800 dark:text-amber-200'>
+                          订单已创建，请联系客服完成支付
+                        </div>
+                        <p className='text-sm leading-6 text-amber-700 dark:text-amber-200/90'>
+                          当前暂未开通在线支付。请联系客服并提供下方订单号及金额，客服核实后协助完成支付。
+                        </p>
+                        <div className='flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white/70 px-4 py-3 text-sm dark:bg-black/15'>
+                          <span className='text-muted-foreground'>QQ 客服：3896699819</span>
+                          <Button asChild size='sm' className='rounded-lg'>
+                            <a href='https://wpa.qq.com/msgrd?v=3&uin=3896699819&site=qq&menu=yes' target='_blank' rel='noopener noreferrer'>
+                              联系客服支付
+                            </a>
+                          </Button>
+                        </div>
+                      </div>
+                      <div className='flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap'>
                         <Button variant='outline' className='w-full bg-card sm:w-auto dark:bg-transparent' onClick={() => setCancelDialogOpen(true)} disabled={cancelOrderMutation.isPending}>取消订单</Button>
-                      </>
-                    ) : null}
+                        <Button variant='outline' className='w-full bg-card sm:w-auto dark:bg-transparent' onClick={() => detailQuery.refetch()} disabled={detailQuery.isFetching}>刷新详情</Button>
+                      </div>
+                    </>
+                  ) : (
                     <Button variant='outline' className='w-full bg-card sm:w-auto dark:bg-transparent' onClick={() => detailQuery.refetch()} disabled={detailQuery.isFetching}>刷新详情</Button>
-                  </div>
+                  )}
                 </>
               ) : (
                 <div className='rounded-2xl border border-dashed border-border/70 bg-muted/20 p-8 text-center text-sm text-slate-500 dark:border-border/70 dark:bg-background/20 dark:text-muted-foreground'>请选择一条订单查看详情。</div>

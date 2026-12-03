@@ -118,7 +118,7 @@ export function PlansPage() {
   const currentPlanName = subscribe?.plan ?? user?.plan ?? '未选择套餐'
   const currentExpireAt = subscribe?.expired_at ?? user?.expired_at
   const recurringPlans = useMemo(() => plans.filter((plan) => getRecurringPeriods(plan).length > 0), [plans])
-  const oneTimePlans = useMemo(() => plans.filter((plan) => hasPrice(plan.reset_price) || (getRecurringPeriods(plan).length === 0 && hasPrice(plan.onetime_price))), [plans])
+  const oneTimePlans = useMemo(() => plans.filter((plan) => getRecurringPeriods(plan).length === 0 && hasPrice(plan.onetime_price)), [plans])
   const availableRecurringOptions = useMemo(
     () => recurringPeriodOptions.filter((option) => recurringPlans.some((plan) => hasPrice(plan[option.key]))),
     [recurringPlans],
@@ -359,6 +359,32 @@ export function PlansPage() {
                                 ? '继续购买当前套餐'
                                 : '立即购买'}
                       </Button>
+
+                      {hasPrice(plan.reset_price) ? (
+                        <div className='mt-4 space-y-3 rounded-xl border border-primary/20 bg-primary/5 p-4'>
+                          <div className='flex flex-wrap items-center justify-between gap-2'>
+                            <div>
+                              <div className='text-sm font-semibold text-foreground'>流量重置</div>
+                              <div className='mt-1 text-xs text-muted-foreground'>
+                                为当前对应套餐购买流量重置服务
+                              </div>
+                            </div>
+                            <span className='text-lg font-semibold text-foreground'>
+                              {formatCurrency(plan.reset_price ?? 0)}
+                            </span>
+                          </div>
+                          <Button
+                            onClick={() => handlePurchase(plan, 'reset_price', '当前套餐暂不支持流量重置')}
+                            disabled={createOrderMutation.isPending || !hasPrice(plan.reset_price)}
+                            variant='outline'
+                            className='h-10 w-full rounded-lg border-primary/30 bg-background text-sm font-medium hover:bg-primary/5'
+                          >
+                            {createOrderMutation.isPending
+                              ? '创建订单中...'
+                              : '重置此套餐流量'}
+                          </Button>
+                        </div>
+                      ) : null}
 
                       <div className='mt-8 h-px bg-slate-200/80 dark:bg-border' />
 
