@@ -123,17 +123,16 @@ function PaymentMethodIcon({ method }: { method: PaymentMethod }) {
   )
 }
 
-type OrderFilter = 'all' | 'pending' | 'completed' | 'cancelled'
 
 export function OrdersPage() {
   const queryClient = useQueryClient()
   const [searchParams, setSearchParams] = useSearchParams()
   const highlightedTradeNo = searchParams.get('trade_no')
   const [selectedTradeNo, setSelectedTradeNo] = useState<string | null>(null)
-  const [orderFilter, setOrderFilter] = useState<OrderFilter>(() => {
+  const orderFilter = (() => {
     const filter = searchParams.get('filter')
     return filter === 'pending' || filter === 'completed' || filter === 'cancelled' ? filter : 'all'
-  })
+  })()
   const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false)
   const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<number | null>(null)
@@ -304,7 +303,12 @@ export function OrdersPage() {
                     key={item.key}
                     variant={orderFilter === item.key ? 'default' : 'outline'}
                     className={orderFilter === item.key ? 'rounded-2xl' : 'rounded-2xl bg-card dark:bg-transparent'}
-                    onClick={() => setOrderFilter(item.key)}
+                    onClick={() => {
+                      const next = new URLSearchParams(searchParams)
+                      if (item.key === 'all') next.delete('filter')
+                      else next.set('filter', item.key)
+                      setSearchParams(next, { replace: true })
+                    }}
                   >
                     {item.label}
                   </Button>

@@ -1,4 +1,6 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { useQuery } from '@tanstack/react-query'
 import { BellRing, BookText, ExternalLink, LifeBuoy, Shield, TabletSmartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -52,6 +54,20 @@ const overviewDocs = [
 ]
 
 const tutorials: TutorialDoc[] = [
+  {
+    id: 'yugecloud-app',
+    title: '屿哥云 App 使用教程',
+    platform: 'Android',
+    tag: 'Android 推荐',
+    summary: '推荐 Android 用户优先使用官方屿哥云 App，登录账号即可管理订阅、更新节点并快速连接。',
+    steps: [
+      '下载安装：登录屿哥云用户中心，进入「客户端下载」页面，下载 Android 版本的屿哥云 App 并完成安装。',
+      '登录账号：打开屿哥云 App，使用已注册的账号登录。',
+      '更新订阅：进入 App 后更新订阅信息，等待节点列表加载完成。',
+      '选择节点并连接：选择可用节点，点击连接。首次使用时，根据 Android 系统提示授权 VPN 连接权限即可。',
+    ],
+  },
+
   {
     id: 'clash-meta',
     title: 'Clash Meta 导入教程',
@@ -119,71 +135,24 @@ function getErrorMessage(error: unknown, fallback: string) {
   return fallback
 }
 
-function renderInlineKnowledgeText(text: string) {
-  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g
-  const nodes: Array<string | ReactNode> = []
-  let lastIndex = 0
-  let match: RegExpExecArray | null
-
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index))
-    }
-
-    nodes.push(
-      <a
-        key={`${match[2]}-${match.index}`}
-        href={match[2]}
-        target='_blank'
-        rel='noreferrer'
-        className='font-medium text-primary underline underline-offset-4 hover:opacity-80'
-      >
-        {match[1]}
-      </a>,
-    )
-
-    lastIndex = pattern.lastIndex
-  }
-
-  if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex))
-  }
-
-  return nodes.length > 0 ? nodes : text
-}
-
 function renderKnowledgeBody(body?: string) {
   if (!body?.trim()) return '该文档暂无正文内容。'
 
-  const lines = body.split(/\r?\n/)
-
   return (
-    <div className='space-y-3'>
-      {lines.map((rawLine, index) => {
-        const line = rawLine.trim()
-
-        if (!line) {
-          return <div key={`space-${index}`} className='h-2' />
-        }
-
-        if (line === '---') {
-          return <div key={`divider-${index}`} className='my-1 border-t border-border/70 dark:border-border/70' />
-        }
-
-        if (/^[^[]+[：:]$/.test(line)) {
-          return (
-            <div key={`heading-${index}`} className='pt-1 text-sm font-semibold text-foreground'>
-              {line}
+    <div className='space-y-3 break-words text-sm leading-7 text-muted-foreground [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:font-semibold [&_h3]:text-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_hr]:border-border [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-muted [&_pre]:p-3 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-border [&_th]:bg-muted [&_th]:p-2 [&_td]:border [&_td]:border-border [&_td]:p-2'>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          a: ({ ...props }) => <a {...props} target='_blank' rel='noreferrer' />,
+          table: ({ ...props }) => (
+            <div className='overflow-x-auto'>
+              <table {...props} />
             </div>
-          )
-        }
-
-        return (
-          <p key={`line-${index}`} className='text-sm leading-7 text-slate-700 dark:text-muted-foreground'>
-            {renderInlineKnowledgeText(line)}
-          </p>
-        )
-      })}
+          ),
+        }}
+      >
+        {body}
+      </ReactMarkdown>
     </div>
   )
 }
@@ -361,7 +330,7 @@ export function KnowledgePage() {
                       <div className='break-words font-medium text-foreground'>{notice.title}</div>
                       <div className='text-sm text-muted-foreground'>{formatDateTime(notice.created_at)}</div>
                     </div>
-                    <div className='mt-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground'>{notice.content}</div>
+                    <div className='mt-3'>{renderKnowledgeBody(notice.content)}</div>
                   </div>
                 ))
               ) : (
