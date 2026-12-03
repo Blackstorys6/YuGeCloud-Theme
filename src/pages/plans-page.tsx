@@ -138,7 +138,7 @@ export function PlansPage() {
     onSuccess: async (tradeNo) => {
       toast.success(`订单已创建：${tradeNo}`)
       await queryClient.invalidateQueries({ queryKey: ['orders'] })
-      navigate(`/orders?trade_no=${encodeURIComponent(tradeNo)}`)
+      navigate(`/orders?filter=pending&trade_no=${encodeURIComponent(tradeNo)}`)
     },
     onError: (error) => {
       toast.error(getErrorMessage(error, '创建订单失败，请稍后重试'))

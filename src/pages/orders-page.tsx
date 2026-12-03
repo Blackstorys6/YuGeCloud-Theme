@@ -130,7 +130,10 @@ export function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const highlightedTradeNo = searchParams.get('trade_no')
   const [selectedTradeNo, setSelectedTradeNo] = useState<string | null>(null)
-  const [orderFilter, setOrderFilter] = useState<OrderFilter>('all')
+  const [orderFilter, setOrderFilter] = useState<OrderFilter>(() => {
+    const filter = searchParams.get('filter')
+    return filter === 'pending' || filter === 'completed' || filter === 'cancelled' ? filter : 'all'
+  })
   const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false)
   const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<number | null>(null)
