@@ -150,7 +150,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className="h-11 rounded-xl px-3 data-[slot=sidebar-menu-button]:p-1.5! hover:bg-sidebar-accent/70"
             >
               <Link to="/dashboard" onClick={() => startNavigationProgress()}>
-                <span className="flex size-8 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"><IconInnerShadowTop className="size-5!" /></span>
+                <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-xl"><img src="/logo.png" alt="屿哥云 Logo" className="size-full object-contain" /></span>
                 <span className="text-base font-semibold">{appConfig.appName} 控制台</span>
               </Link>
             </SidebarMenuButton>

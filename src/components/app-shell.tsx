@@ -1,3 +1,4 @@
+import { AnnouncementModal } from '@/components/announcement-modal';
 import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -20,6 +21,7 @@ export function AppShell() {
         ['--header-height' as string]: 'calc(var(--spacing) * 12)',
       }}
     >
+      <AnnouncementModal />
       <AppSidebar variant='inset' />
       <SidebarInset className='min-w-0 bg-background'>
         <SiteHeader />
